@@ -1,0 +1,45 @@
+<view wx:if="{{needsRegistration}}" style="margin:160rpx 28rpx 24rpx;padding:28rpx;border-radius:18rpx;background:#edf2e6;color:#304b32;font-size:27rpx;"><text>登录后查看个人业务；不注册也可返回首页浏览。</text><button bindtap="openRegistration" style="margin-top:20rpx;font-size:27rpx;">注册 / 历史业务登录</button></view>
+<block wx:if="{{!needsRegistration}}">
+<import src="/components/merchant-reminder-prompt/index.wxml"/>
+<view class="points-page">
+  <view class="wallet">
+    <text class="wallet-label">我的交易收益</text>
+    <view class="wallet-balance">{{total}}<text> 积分</text></view>
+    <view class="wallet-foot"><text>订单结算产生收益，含冷静期及冻结积分</text></view>
+    <view class="coin-art">✦</view>
+  </view>
+
+  <view class="wallet-tools"><button bindtap="showRules">积分说明</button><button bindtap="openLedger">积分明细 ›</button></view>
+  <view class="balance-grid">
+    <view><text class="balance-value">{{cooling}}</text><text class="balance-name">冷静期内（不可用）</text></view>
+    <view><text class="balance-value">{{frozen}}</text><text class="balance-name">冻结中</text></view>
+    <view><text class="balance-value">{{withdrawable}}</text><text class="balance-name">可提现积分（也可用于交易）</text></view>
+  </view>
+  <view wx:if="{{coolingMinor>0}}" class="notice">冷静期内积分：{{cooling}}<view>不可购买、抵扣或提现；冷静期结束且无风险后计入可用收益。</view></view>
+  <view class="withdraw-card">
+    <view class="withdraw-heading"><text>申请提现</text><text>满 {{minimum}} 积分可申请</text></view>
+    <text class="withdraw-tip">{{withdrawalLimits}}。仅扣除到期且无风险的可提现收益。可提现积分也可用于购买商品。</text>
+    <view wx:if="{{payoutEnabled}}" class="payout-authorization"><text>{{payoutStatus==='TAKING_EFFECT'?'微信收款已开通':'首次提现请先开通微信收款'}}</text><button wx:if="{{payoutStatus!=='TAKING_EFFECT'}}" loading="{{authorizing}}" disabled="{{authorizing}}" bindtap="authorizePayout">开通微信收款</button><button wx:else bindtap="refreshPayoutAuthorization">刷新授权状态</button></view>
+    <view class="withdraw-input-row"><input type="digit" value="{{withdrawalAmount}}" placeholder="输入提现积分，至少 {{minimum}} 积分" bindinput="onWithdrawalAmount"/><text>积分</text></view>
+    <view class="fee-row"><text>手续费（{{feePercent}}%）</text><text>{{withdrawFee}} 积分</text></view>
+    <view class="fee-row net-row"><text>预计到账</text><text>{{withdrawNet}} 元</text></view>
+    <button class="withdraw-button" loading="{{withdrawing}}" disabled="{{withdrawing || withdrawableMinor<minimumMinor}}" bindtap="submitWithdrawal">{{withdrawableMinor<minimumMinor?'可提现额度不足':'提交提现申请'}}</button>
+  </view>
+
+  <view wx:if="{{requests.length}}" class="request-section">
+    <view class="request-heading">提现申请记录 <text>{{isServer?'服务器记录':'本机演示'}}</text></view>
+    <view class="request-row" wx:for="{{requests}}" wx:key="id">
+      <view><text class="request-amount">申请 {{item.amountMinor/100}} 积分</text><text class="request-date">{{item.createdAtText}}</text></view>
+      <view class="request-result payout-{{item.status}}"><text>{{item.status==='pending'?'待审核':item.status==='processing'?'打款处理中':item.status==='unknown'?'打款结果待核查':item.status==='failed'?'打款失败待处理':item.status==='rejected'?'已拒绝':item.status==='paid'?'已打款':'待核查'}}</text><text>{{item.status==='paid'?'实付':'预计'}} {{item.netMinor/100}} 元</text></view>
+      <button wx:if="{{merchantNoticeEnabled && item.status!=='rejected' && item.status!=='paid'}}" class="receipt-reminder" data-id="{{item.id}}" loading="{{merchantNoticeBusy}}" disabled="{{merchantNoticeBusy}}" bindtap="enableWithdrawalNotice">开启到账微信提醒</button>
+    </view>
+  </view>
+
+  <view class="safe-note">♧ 提现审核通过后转账，手续费 {{feePercent}}%</view>
+</view>
+
+<template is="merchantReminderPrompt" data="{{merchantReminderPrompt,merchantReminderBusy,merchantReminderRemaining,merchantReminderAccepted,merchantReminderTitle,merchantReminderDescription}}"/>
+
+</block>
+
+<include src="../../utils/homeShareEntry.wxml" />

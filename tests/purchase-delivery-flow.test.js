@@ -1,0 +1,25 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
+const storage={};let definitions=[],navigation=[],pending=[];
+global.wx={getStorageSync:k=>storage[k] ?? '',setStorageSync:(k,v)=>{storage[k]=v;},removeStorageSync:k=>delete storage[k],showToast(){},navigateTo:v=>navigation.push(v),showActionSheet:o=>o.success({tapIndex:0}),showModal:o=>{const result=o.success({confirm:true});if(result?.then)pending.push(result);}};
+global.Page=d=>definitions.push(d);
+const market=require('../utils/market');require('../pages/goods/index');require('../pages/orders/index');
+const instance=(d)=>({...d,data:{...d.data},setData(v){this.data={...this.data,...v};}});
+const orderXML=fs.readFileSync(require.resolve('../pages/orders/index.wxml'),'utf8');
+const statuses=[...orderXML.matchAll(/data-status="([^"]+)" bindtap="advance"/g)].map(m=>m[1]);
+test('actual page flow reserves, pays, confirms delivery and receipt with cooling income',async()=>{
+ market.saveProfile({nickname:'买家7',userId:'buyer-flow'});const buyer=market.getProfile();market.saveBalance(5);
+ const seller={userId:'seller-flow',nickname:'卖家7',avatarUrl:'/avatar.png',renameCount:0};
+ storage.mini_market_goods=[{id:'flow-good',name:'土拨鼠',category:'其他',priceMinor:100,stock:1,sellerId:seller.userId,seller:seller.nickname,image:'/demo.png'}];
+ const goods=instance(definitions[0]);goods.onLoad({id:'flow-good'});await goods.buyNow();
+ const order=market.getOrders()[0];assert.equal(order.status,'WAITING_DELIVERY');assert.equal(market.getWallet().spendablePoints,400);
+ storage.mini_market_profile=seller;
+ const sellerOrders=instance(definitions[1]);sellerOrders.data.role='seller';await sellerOrders.refresh();
+ sellerOrders.advance({currentTarget:{dataset:{id:order.id,status:statuses[0]}}});await Promise.all(pending);
+ assert.equal(market.getOrders()[0].status,'DELIVERED');assert.equal(navigation.some(item=>item.url.includes('/delivery/')),false);
+ storage.mini_market_profile=buyer;
+ const buyerOrders=instance(definitions[1]);await buyerOrders.refresh();
+ buyerOrders.advance({currentTarget:{dataset:{id:order.id,status:statuses[1]}}});await Promise.all(pending);
+ assert.equal(market.getOrders()[0].status,'COMPLETED');
+ assert.equal(market.getWallet(seller.userId).tradingPoints,0);assert.equal(market.getWallet(seller.userId).withdrawablePoints,0);
+ assert.equal(market.getWallet(seller.userId).coolingPoints,100);
+});

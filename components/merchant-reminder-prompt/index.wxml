@@ -1,0 +1,5 @@
+<template name="merchantReminderPrompt">
+ <view wx:if="{{merchantReminderPrompt}}" class="merchant-reminder-mask" catchtouchmove="noopMerchantPrompt">
+  <view class="merchant-reminder-dialog"><text class="merchant-reminder-title">{{merchantReminderTitle}}</text><text class="merchant-reminder-description">{{merchantReminderDescription}}</text><text class="merchant-reminder-progress" wx:if="{{merchantReminderAccepted}}">已记录 {{merchantReminderAccepted}} 次授权，还可继续 {{merchantReminderRemaining}} 次</text><text class="merchant-reminder-note">一次性订阅，实际可发送次数以微信为准。</text><button loading="{{merchantReminderBusy}}" disabled="{{merchantReminderBusy}}" bindtap="acceptMerchantPrompt">{{merchantReminderAccepted?'继续授权':'授权微信提醒'}}</button><button class="merchant-reminder-skip" disabled="{{merchantReminderBusy}}" bindtap="skipMerchantPrompt">{{merchantReminderAccepted?'完成，不再继续':'暂不开启'}}</button></view>
+ </view>
+</template>

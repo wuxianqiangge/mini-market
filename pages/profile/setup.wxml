@@ -1,0 +1,42 @@
+<view class="setup-page">
+  <view class="setup-heading">
+    <text class="setup-kicker">MINI MARKET</text>
+    <text class="setup-title">{{isEditing ? '修改集市资料' : '先认识一下你'}}</text>
+    <text class="setup-subtitle">先确认账户规则，再按需设置资料</text>
+  </view>
+  <view wx:if="{{restoring}}" class="privacy-note">正在恢复微信账户…</view>
+  <view wx:elif="{{restoreFailed}}" class="profile-form"><text class="privacy-note">暂时无法恢复账户，请检查网络后重试。不会创建新账户。</text><button bindtap="retryRestore">重新登录</button><button bindtap="browseWithoutSetup">返回浏览</button></view>
+  <view wx:else class="profile-form">
+    <view class="agreement-card" wx:if="{{legalNeeded}}">
+      <text class="agreement-title">{{existingAccount?'确认更新后的账户协议':'注册交易账户'}}</text><text class="privacy-note">运营者：{{operatorName}}。注册需使用微信账户标识；不同意仍可返回浏览。</text>
+      <view class="agreement-row"><checkbox-group data-field="serviceAccepted" bindchange="agreementChanged"><label><checkbox value="yes" checked="{{serviceAccepted}}" color="#31583d"/>我已阅读并同意</label></checkbox-group><text class="agreement-link" data-kind="service" bindtap="openLegal">《用户服务协议》</text></view>
+      <view class="agreement-row"><checkbox-group data-field="privacyAccepted" bindchange="agreementChanged"><label><checkbox value="yes" checked="{{privacyAccepted}}" color="#31583d"/>我已阅读并同意</label></checkbox-group><text class="agreement-link" data-kind="privacy" bindtap="openLegal">《隐私政策》</text></view>
+      <checkbox-group class="agreement-row" data-field="adultConfirmed" bindchange="agreementChanged"><label><checkbox value="yes" checked="{{adultConfirmed}}" color="#31583d"/>我确认已年满18周岁，申请交易账户</label></checkbox-group>
+    </view>
+    <view wx:else class="privacy-note">本账户已确认当前版本。<text class="agreement-link" data-kind="service" bindtap="openLegal">服务协议</text> · <text class="agreement-link" data-kind="privacy" bindtap="openLegal">隐私政策</text></view>
+    <checkbox-group class="agreement-row" data-field="publicProfile" bindchange="agreementChanged"><label><checkbox value="yes" checked="{{publicProfile}}" color="#31583d"/>同意在商品、商家主页和交易联系处公开我的自选昵称、头像</label></checkbox-group>
+    <text class="privacy-note">不选也可注册，使用系统化名与默认头像。此项与注册协议分开。</text>
+    <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="handleAvatarChoose" disabled="{{saving || !publicProfile}}">
+      <image class="profile-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <text class="avatar-edit">使用微信头像</text>
+    </button>
+    <view class="field-label">集市昵称</view>
+    <input class="nickname-input" type="nickname" disabled="{{!publicProfile || (isEditing && !canChangeName)}}" maxlength="10" value="{{nickname}}" placeholder="未公开时使用系统化名" bindinput="handleNicknameInput" />
+    <view class="nickname-hint {{nickname && !nicknameValid ? 'invalid' : ''}}">{{nickname && !nicknameValid ? '仅支持汉字、字母和数字' : (isEditing && !canChangeName ? '昵称修改次数已用完，仍可更新头像' : '设置后还能修改一次')}}</view>
+    <view wx:if="{{isServer}}" class="phone-section">
+      <view class="field-label">联系手机号</view>
+      <text class="privacy-note">{{phoneBound?phoneMasked:'尚未绑定 · 浏览商品无需授权'}}</text>
+      <checkbox-group class="agreement-row" data-field="phoneConsent" bindchange="agreementChanged"><label><checkbox value="yes" checked="{{phoneConsent}}" color="#31583d"/>同意处理授权手机号，用于交易异常及售后联系</label></checkbox-group>
+      <button class="phone-button" open-type="getPhoneNumber" bindgetphonenumber="authorizePhone" loading="{{bindingPhone}}" disabled="{{bindingPhone || legalNeeded || !phoneConsent}}">{{phoneBound?'更换授权手机号':'授权手机号'}}</button>
+      <text wx:if="{{legalNeeded}}" class="privacy-note">请先点击下方按钮注册账户，再按需授权手机号。</text>
+      <text class="privacy-note">用于交易异常与售后联系。买卖双方不公开展示，仅授权管理员处理业务时可查询。购买或发布商品前需要绑定；拒绝授权仍可浏览。</text>
+    </view>
+    <button class="save-button" loading="{{saving}}" disabled="{{saving || (publicProfile && !nicknameValid)}}" bindtap="submitProfile">{{legalNeeded?(existingAccount?'确认账户协议':'确认并创建交易账户'):'保存资料'}}</button>
+    <button class="browse-button" bindtap="browseWithoutSetup">暂不设置，返回浏览</button>
+    <button wx:if="{{isServer && legalNeeded}}" class="browse-button" loading="{{saving}}" disabled="{{saving}}" bindtap="existingOrdersLogin">仅登录处理历史订单与资金</button>
+    <text wx:if="{{isServer && legalNeeded}}" class="privacy-note">历史业务登录仅使用微信账户标识核验已有账户，不创建新账户或开通新增交易。</text>
+    <text class="privacy-note">头像和昵称用于商品及交易展示，可在「我的」修改。</text>
+  </view>
+</view>
+
+<include src="../../utils/homeShareEntry.wxml" />

@@ -1,0 +1,49 @@
+<view wx:if="{{needsRegistration}}" style="margin:160rpx 28rpx 24rpx;padding:28rpx;border-radius:18rpx;background:#edf2e6;color:#304b32;font-size:27rpx;"><text>登录后查看个人业务；不注册也可返回首页浏览。</text><button bindtap="openRegistration" style="margin-top:20rpx;font-size:27rpx;">注册 / 历史业务登录</button></view>
+<block wx:if="{{!needsRegistration}}">
+<import src="/components/merchant-reminder-prompt/index.wxml"/>
+<view class="sell-page">
+  <view class="sell-heading">
+    <view class="heading-copy"><text class="eyebrow">OPEN YOUR COLLECTION</text><text class="page-title">{{isEditing ? '编辑藏品' : '发布藏品'}}</text><text class="page-subtitle">发布你的收藏</text></view>
+    <view class="heading-mark">✦</view>
+  </view>
+  <view class="sell-card quota-note" wx:if="{{merchantPermission}}">
+    <text>当前同时在售 {{merchantPermission.active}} / {{merchantPermission.limit}} 条{{merchantPermission.enabled ? '' : '（额度规则维护中）'}}</text>
+    <text>初始商户上限{{merchantPermission.initialLimit}}条，同一商品多件库存仅算1条；下架或售罄释放名额。</text>
+    <text wx:if="{{!merchantPermission.statsReady}}">经营统计补算中，升级资格稍后更新。</text>
+    <text wx:elif="{{merchantPermission.upgradeEligible && merchantPermission.level === 'initial'}}">近30天销售额已达到申请条件，可联系管理员审核升级中级商户并提升发布额度。</text>
+    <text wx:else>近30天有效完成销售额超过{{merchantPermission.upgradeAmountText}}积分，可联系管理员审核升级中级商户。</text>
+  </view>
+  <view class="sell-card photos-card">
+    <view class="section-head"><view><text class="section-title">商品照片</text><text class="section-note">上传前自适应压缩，最长边640像素，每张小于50 KB</text></view><text class="count-pill">{{originFiles.length}} / 1</text></view>
+    <view class="upload-stage">
+      <image wx:if="{{originFiles.length}}" class="product-photo" src="{{originFiles[0].url}}" mode="aspectFit" bindtap="previewPhoto" />
+      <view wx:else class="photo-empty" bindtap="choosePhoto"><text class="photo-plus">＋</text><text>点击添加商品照片</text></view>
+      <view wx:if="{{compressing}}" class="photo-processing">正在压缩照片，请稍候…</view>
+    </view>
+    <view wx:if="{{originFiles.length}}" class="photo-actions"><button bindtap="choosePhoto" disabled="{{compressing||publishing}}">更换照片</button><button class="photo-delete" bindtap="removePhoto" disabled="{{compressing||publishing}}">删除照片</button></view>
+    <view class="photo-hint"><text class="hint-star">✦</text><text>自动降低画质并校验大小，每个商品仅 1 张，超尺寸先框选，每张小于50 KB</text></view>
+  </view>
+
+  <view class="sell-card">
+    <view class="section-head"><view><text class="section-title">藏品信息</text><text class="section-note">带 <text class="required">*</text> 为必填项</text></view></view>
+    <view class="form-field"><view class="label-row"><text class="field-label">藏品名称 <text class="required">*</text></text><text class="char-count">{{title.length}} / 30</text></view><input class="text-input" placeholder="例如：土拨鼠" maxlength="30" value="{{title}}" bindinput="onTitle" /></view>
+
+    <view class="form-field"><text class="field-label">选择分类 <text class="required">*</text></text><view class="option-list"> <view wx:for="{{categories}}" wx:key="*this" class="option-chip {{category===item?'option-active':''}}" data-value="{{item}}" bindtap="chooseCategory">{{item}}</view></view></view>
+
+    <view class="form-field price-field"><view class="label-row"><text class="field-label">出售价格 <text class="required">*</text></text><text class="char-count">支持两位小数</text></view><view class="price-entry"><text class="currency-mark">✦</text><input type="digit" class="price-input" placeholder="输入你想要的价格" value="{{price}}" bindinput="onPrice" /><text class="price-unit">元</text></view><view class="quick-prices"><text wx:for="{{quickPrices}}" wx:key="*this" class="quick-price {{price===item?'quick-active':''}}" data-value="{{item}}" bindtap="choosePrice">{{item}}</text><text class="price-caption">元</text></view></view>
+
+    <view class="form-field stock-field"><view><text class="field-label">出售数量</text><text class="section-note stock-note">有几件就填几件，库存用尽后暂停购买</text></view><view class="stepper"><view class="step-button {{stock<=1?'step-disabled':''}}" bindtap="decreaseStock">−</view><text class="stock-value">{{stock}}</text><view class="step-button" bindtap="increaseStock">＋</view></view></view>
+
+    <view class="form-field description-field"><view class="label-row"><text class="field-label">商品描述</text><text class="char-count">{{desc.length}} / 300</text></view><textarea class="description-input" placeholder="介绍商品的来源、特色和收藏亮点，让买家更了解它..." maxlength="300" value="{{desc}}" bindinput="onDesc" /></view>
+  </view>
+
+  <view class="seller-note"><view class="note-icon">✧</view><view><text class="note-title">友好交易小贴士</text><text class="note-copy">请清楚介绍商品特点；买家确认收货后，货款才会计入卖家交易收益。</text></view></view>
+  <view class="bottom-space"></view>
+  <view class="sell-actions"><view class="draft-button" bindtap="saveDraft"><text class="draft-icon">▤</text><text>保存草稿</text></view><button class="publish-button {{publishing||compressing?'publish-disabled':''}}" loading="{{publishing}}" disabled="{{publishing||compressing}}" bindtap="release">{{compressing?'正在压缩…':publishing?'正在保存…':isEditing?'保存修改':'确认发布'}}</button></view>
+</view>
+
+<template is="merchantReminderPrompt" data="{{merchantReminderPrompt,merchantReminderBusy,merchantReminderRemaining,merchantReminderAccepted,merchantReminderTitle,merchantReminderDescription}}"/>
+
+</block>
+
+<include src="../../utils/homeShareEntry.wxml" />

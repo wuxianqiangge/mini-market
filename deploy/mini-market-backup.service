@@ -1,0 +1,8 @@
+[Unit]
+Description=Mini Market database and private configuration backup
+After=postgresql.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /opt/mini-market/deploy/backup-db-native.sh
+UMask=0077
+

@@ -1,0 +1,8 @@
+<view wx:if="{{paymentSubscriptionPrompt}}" class="payment-subscription-mask">
+  <view class="payment-subscription-card">
+    <view class="payment-subscription-title">付款成功</view>
+    <view class="payment-subscription-description">开启微信订阅消息，接收本订单的发货和退款提醒。也可稍后在订单页开启，不影响交易。</view>
+    <button class="payment-subscription-accept" bindtap="acceptPaymentSubscription" disabled="{{paymentSubscriptionBusy}}" loading="{{paymentSubscriptionBusy}}">接收发货／退款提醒</button>
+    <button class="payment-subscription-skip" bindtap="skipPaymentSubscription" disabled="{{paymentSubscriptionBusy}}">暂不开启</button>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+page{background:#f7f6f2;color:#303c32;}
+.service-page{padding:28rpx 20rpx 60rpx;box-sizing:border-box;}
+.intro-card,.qr-card{background:#fff;border:1rpx solid #e4e9df;border-radius:24rpx;padding:38rpx 30rpx;}
+.intro-card{background:linear-gradient(140deg,#f0f5e9,#fff);}
+.eyebrow,.account-name,.intro,.open-hint,.card-title,.qr-note,.steps,.footer-note{display:block;}
+.eyebrow{color:#577451;font-size:23rpx;letter-spacing:2rpx;}
+.account-name{font-size:42rpx;font-weight:700;margin-top:14rpx;line-height:1.4;overflow-wrap:break-word;}
+.intro{font-size:27rpx;color:#6e7a6b;margin-top:16rpx;line-height:1.7;}
+button{font-size:28rpx;border-radius:16rpx;line-height:1.5;padding:23rpx 18rpx;}
+button::after{border:0;}
+.primary-button{background:#315c42;color:#fff;margin-top:30rpx;}
+.open-hint{font-size:24rpx;color:#697567;line-height:1.7;margin-top:18rpx;}
+.native-host{margin:20rpx 0;min-width:300px;}
+.qr-card{margin-top:22rpx;text-align:center;}
+.card-title{font-size:29rpx;font-weight:600;}
+.account-qr{display:block;width:440rpx;height:440rpx;max-width:100%;margin:24rpx auto 10rpx;background:#fff;}
+.qr-note,.steps{font-size:24rpx;color:#778173;line-height:1.8;}
+.secondary-button{background:#edf2e8;color:#36543d;margin:26rpx 0 18rpx;overflow-wrap:break-word;}
+.footer-note{text-align:center;color:#889182;font-size:23rpx;line-height:1.7;margin:28rpx 20rpx 0;}

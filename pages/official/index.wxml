@@ -1,0 +1,28 @@
+<view class="service-page">
+ <view class="intro-card" wx:if="{{!configured}}">
+  <text class="account-name">暂未配置服务号</text>
+  <text class="intro">你可以继续使用集市浏览商品和查看订单。</text>
+ </view>
+ <block wx:if="{{configured}}">
+ <view class="intro-card">
+  <text class="eyebrow">官方服务号</text>
+  <text class="account-name">{{account.name}}</text>
+  <text class="intro">平台公告、使用帮助与官方客服</text>
+  <button class="primary-button" bindtap="openAccount">{{canDirectOpen?'打开服务号':'查看二维码'}}</button>
+  <text wx:if="{{openHint}}" class="open-hint">{{openHint}}</text>
+ </view>
+ <view class="native-host" hidden="{{nativeStatus==='unavailable'}}">
+  <official-account bindload="onNativeLoad" binderror="onNativeError"></official-account>
+ </view>
+ <view class="qr-card">
+  <text class="card-title">扫码或搜索关注</text>
+  <image class="account-qr" src="{{account.qrImage}}" mode="aspectFit" show-menu-by-longpress="{{true}}" bindtap="previewQr" />
+  <text class="qr-note">点击放大二维码，可通过微信扫一扫识别。</text>
+  <button class="secondary-button" bindtap="copyName">复制名称：{{account.name}}</button>
+  <text class="steps">在微信「搜一搜」中粘贴名称，找到服务号后点击关注。</text>
+ </view>
+ </block>
+ <text class="footer-note">是否关注由你选择，不影响浏览、交易和提现。</text>
+</view>
+
+<include src="../../utils/homeShareEntry.wxml" />

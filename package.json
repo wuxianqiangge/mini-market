@@ -1,0 +1,48 @@
+{
+  "name": "mini-market-miniprogram",
+  "version": "0.0.2",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "package:prepare": "node scripts/prepare-wechat-package.cjs",
+    "test": "node scripts/test-project.cjs",
+    "test:transport": "node scripts/test-project.cjs transport",
+    "test:integration": "node scripts/test-project.cjs integration",
+    "lint": "eslint . --no-eslintrc -c ./.eslintrc.js",
+    "lint:fix": "npm run lint:fix-eslint && npm run lint:fix-prettier",
+    "lint:fix-eslint": "eslint --ext .js,.ts ./ --max-warnings 0 --ignore-path .gitignore --ignore-path .eslintignore --fix",
+    "lint:fix-prettier": "prettier ./ --ignore-path .gitignore --ignore-path .eslintignore --ignore-path .prettierignore --write './**/*.{js,ts}' --ignore-unknown",
+    "check:public": "node scripts/check-public.cjs",
+    "pretest": "node scripts/prepare-wechat-package.cjs"
+  },
+  "keywords": [
+    "wechat",
+    "miniprogram",
+    "marketplace"
+  ],
+  "license": "MIT",
+  "description": "开源集市 · 微信小程序、Node.js 接口与网页管理后台",
+  "dependencies": {
+    "tdesign-miniprogram": "^1.11.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.49.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.28.1",
+    "eslint-plugin-prettier": "^5.5.7",
+    "husky": "^8.0.3",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.0.2"
+  },
+  "lint-staged": {
+    "{src,example,script}/**/*.{js,ts,wxml,html,json,less}": [
+      "prettier --write"
+    ],
+    "**/*.{js,ts}": [
+      "eslint --fix"
+    ]
+  },
+  "private": true
+}

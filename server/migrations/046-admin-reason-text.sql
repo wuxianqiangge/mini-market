@@ -1,0 +1,11 @@
+BEGIN;
+ALTER TABLE account_restrictions DROP CONSTRAINT IF EXISTS account_restrictions_reason_check;
+ALTER TABLE account_restrictions DROP CONSTRAINT IF EXISTS account_restrictions_reason_required;
+ALTER TABLE account_restrictions ADD CONSTRAINT account_restrictions_reason_required CHECK(length(btrim(reason))>0);
+ALTER TABLE account_restorations DROP CONSTRAINT IF EXISTS account_restorations_reason_check;
+ALTER TABLE account_restorations DROP CONSTRAINT IF EXISTS account_restorations_reason_required;
+ALTER TABLE account_restorations ADD CONSTRAINT account_restorations_reason_required CHECK(length(btrim(reason))>0);
+ALTER TABLE review_moderation_events DROP CONSTRAINT IF EXISTS review_moderation_events_reason_check;
+ALTER TABLE review_moderation_events DROP CONSTRAINT IF EXISTS review_moderation_events_reason_required;
+ALTER TABLE review_moderation_events ADD CONSTRAINT review_moderation_events_reason_required CHECK(length(btrim(reason))>0);
+COMMIT;

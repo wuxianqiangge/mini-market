@@ -1,0 +1,1 @@
+<view class="home-share-entry"><button class="home-share-link" bindtap="goHomeToShare">去首页分享朋友圈 ›</button></view>

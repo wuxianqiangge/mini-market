@@ -1,0 +1,18 @@
+BEGIN;
+SET LOCAL lock_timeout='5s';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS service_version text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS privacy_version text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS adult_declared_at timestamptz;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS public_profile_at timestamptz;
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS support_only boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS legal_documents(kind text NOT NULL,version text NOT NULL,content_hash text NOT NULL,content jsonb NOT NULL,published_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(kind,version));
+CREATE TABLE IF NOT EXISTS legal_consents(id bigserial PRIMARY KEY,user_id uuid NOT NULL REFERENCES users(id),kind text NOT NULL,version text NOT NULL,content_hash text NOT NULL,accepted boolean NOT NULL,created_at timestamptz NOT NULL DEFAULT clock_timestamp(),source text NOT NULL CHECK(source IN ('registration','profile','phone','withdrawal')));
+CREATE INDEX IF NOT EXISTS legal_consents_user ON legal_consents(user_id,id DESC);
+CREATE OR REPLACE FUNCTION immutable_legal_record() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'legal evidence is immutable'; END; $$;
+DROP TRIGGER IF EXISTS legal_documents_immutable ON legal_documents;
+CREATE TRIGGER legal_documents_immutable BEFORE UPDATE OR DELETE ON legal_documents FOR EACH ROW EXECUTE FUNCTION immutable_legal_record();
+DROP TRIGGER IF EXISTS legal_consents_immutable ON legal_consents;
+CREATE TRIGGER legal_consents_immutable BEFORE UPDATE OR DELETE ON legal_consents FOR EACH ROW EXECUTE FUNCTION immutable_legal_record();
+GRANT SELECT,INSERT ON legal_documents,legal_consents TO shop_runtime;
+GRANT USAGE,SELECT ON SEQUENCE legal_consents_id_seq TO shop_runtime;
+COMMIT;

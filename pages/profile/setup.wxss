@@ -1,0 +1,24 @@
+page { min-height: 100%; background: #f7f6f2; color: #30342f; }
+.setup-page { min-height: 100vh; padding: 64rpx 38rpx; box-sizing: border-box; }
+.setup-heading { display: flex; flex-direction: column; }
+.setup-kicker { color: #a98758; font-size: 18rpx; letter-spacing: 4rpx; }
+.setup-title { margin-top: 24rpx; font-size: 42rpx; font-weight: 700; }
+.setup-subtitle { margin-top: 14rpx; color: #858a80; font-size: 22rpx; line-height: 1.6; }
+.profile-form { margin-top: 58rpx; padding: 38rpx 30rpx; border-radius: 24rpx; background: #fff; }
+.avatar-picker { display: flex; flex-direction: column; align-items: center; padding: 0; background: transparent; }
+.avatar-picker::after, .save-button::after { border: 0; }
+.profile-avatar { width: 148rpx; height: 148rpx; border-radius: 50%; background: #ecece5; }
+.avatar-edit { margin-top: 12rpx; color: #70796b; font-size: 20rpx; }
+.field-label { margin-top: 45rpx; color: #5d6258; font-size: 21rpx; font-weight: 600; }
+.nickname-input { height: 88rpx; margin-top: 12rpx; padding: 0 20rpx; border: 1rpx solid #e5e7df; border-radius: 13rpx; background: #fbfbf8; font-size: 25rpx; }
+.nickname-hint { margin-top: 12rpx; color: #999d94; font-size: 18rpx; }
+.nickname-hint.invalid { color: #b7614e; }
+.save-button { height: 88rpx; margin-top: 40rpx; line-height: 88rpx; border-radius: 99rpx; background: #3d4d3d; color: #fff; font-size: 24rpx; }
+.save-button[disabled] { background: #a9afa4; color: #f4f4f0; }
+.privacy-note { display: block; margin-top: 22rpx; color: #a2a59d; text-align: center; font-size: 17rpx; }
+
+.phone-section{margin-top:36rpx;padding:28rpx;background:#f3f5ee;border-radius:20rpx}.phone-button{margin:20rpx 0;background:#3d4e3c;color:#fff;font-size:28rpx;border-radius:16rpx}
+
+.browse-button{margin-top:18rpx;background:transparent;color:#4b6344;font-size:26rpx}.browse-button:after{border:0}
+
+.agreement-card{padding:24rpx;background:#f0f3e9;border-radius:18rpx;margin-bottom:28rpx}.agreement-title{font-size:31rpx;font-weight:600;color:#29462d}.agreement-row{display:flex;align-items:center;flex-wrap:wrap;gap:4rpx;font-size:26rpx;color:#344b31;line-height:1.75;margin:20rpx 0}.agreement-row checkbox-group{display:inline-block}.agreement-row checkbox{transform:scale(.82);vertical-align:middle}.agreement-link{color:#17693a;text-decoration:underline;padding:12rpx 2rpx;display:inline-block}

@@ -1,0 +1,6 @@
+**/*.wxs
+node_modules
+miniprogram_npm
+**/node_modules/**
+pages/**/vendor/**
+deploy/artifacts/**

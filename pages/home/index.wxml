@@ -1,0 +1,34 @@
+<view class="market" style="padding-top:{{safeTop}}px;">
+  <view class="market-nav" style="top:{{navTop}}px;height:{{navHeight}}px;left:{{titleInset}}px;right:{{titleInset}}px;">开源集市</view>
+  <view class="market-announcement" wx:if="{{announcement}}" bindtap="showAnnouncement"><text class="announcement-tag">◉ 公告</text><view class="announcement-track"><text class="announcement-text" style="animation-duration:{{announcementDuration}}s;animation-play-state:{{announcementRunning?'running':'paused'}};">{{announcement}}</text></view><text>›</text></view>
+  <view class="hero">
+    <view class="topline"><text class="brand">MINI MARKET</text></view>
+    <text class="headline">发现好物，<text class="highlight">分享收藏</text></text>
+    <text class="subline">浏览商品，和卖家聊聊</text>
+    <view class="searchbox" bindtap="openSearch"><text class="search-icon">⌕</text><text>搜一搜喜欢的怪物藏品</text><text class="search-go">搜索</text></view>
+    <view class="hero-foot"><text>✦ 安心交易</text><text>✦ 订单付款</text><text>✦ 藏家交流</text></view>
+  </view>
+<view class="order-attention" wx:if="{{awaitingDelivery>0 || awaitingReceipt>0}}"><view wx:if="{{awaitingDelivery>0}}" bindtap="openSellerOrders"><text>待发货 {{awaitingDelivery}} 笔</text><text>买家已付款，去处理 ›</text></view><view wx:if="{{awaitingReceipt>0}}" bindtap="openReceiptOrders"><text>待收货 {{awaitingReceipt}} 笔</text><text>请核对后确认 ›</text></view></view>
+  <view class="section-head"><text class="section-title">发现好物</text><view class="sell-link" bindtap="goRelease">＋ 出售怪物</view></view>
+  <view class="catalog-toolbar">
+    <view class="catalog-filters">
+      <scroll-view class="categories" scroll-x enhanced show-scrollbar="{{false}}"><view class="category-row"><view wx:for="{{categories}}" wx:key="*this" class="category {{activeCategory===item?'chosen':''}}" data-name="{{item}}" bindtap="chooseCategory">{{item}}</view></view></scroll-view>
+      <view class="sort-controls" wx:if="{{isServer}}"><view class="sort-option {{catalogSort==='performance'?'sort-selected':''}}" data-sort="performance" bindtap="chooseSort" aria-role="button" aria-label="综合排序">综合</view><view class="sort-option {{catalogSort==='latest'?'sort-selected':''}}" data-sort="latest" bindtap="chooseSort" aria-role="button" aria-label="最新发布">最新</view></view>
+    </view>
+    <view class="bounty-shortcut" bindtap="openCommissions" hover-class="bounty-shortcut-pressed" aria-role="button" aria-label="进入委托悬赏大厅，免费发布游戏需求"><text class="bounty-shortcut-title">委托悬赏</text><text class="bounty-shortcut-tag">免费</text><text class="bounty-shortcut-arrow">›</text></view>
+  </view>
+  <view class="goods-grid">
+    <view class="good-card" wx:for="{{goods}}" wx:key="id" data-id="{{item.id}}" bindtap="openGood">
+      <view class="good-image" style="background:{{item.color}}"><image src="{{item.listImage || item.image}}" binderror="onImageError" data-field="goods[{{index}}].listImage" data-original="{{item.image}}" mode="aspectFill" lazy-load /></view>
+      <view class="good-info">
+        <view class="good-title">{{item.name}}</view>
+        <view class="good-meta"><text class="good-category">{{item.category}}</text><text class="publish-time" aria-label="发布于{{item.createdAtText}}">{{item.createdAtText}}</text></view>
+        <view class="seller-line"><image lazy-load class="seller-avatar" src="{{item.sellerAvatarThumb || item.sellerAvatar}}" binderror="onImageError" data-field="goods[{{index}}].sellerAvatarThumb" data-original="{{item.sellerAvatar}}" mode="aspectFill"/><text class="seller-name">{{item.seller}}</text><view class="seller-metrics" aria-label="卖家评价，共{{item.reviewCount || 0}}条评价"><text>{{item.averageScore !== null && item.averageScore !== undefined ? item.averageScore + '分' : '暂无评价'}}</text><text wx:if="{{item.reviewCount>0}}" class="review-count">· {{item.reviewCount>999?'999+':item.reviewCount}}评</text></view></view>
+        <view class="good-bottom"><text class="price">{{item.price}}<text class="price-unit"> 元</text></text><text class="stock">剩 {{item.stock}} 件</text></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!goods.length}}" class="bottom-note">暂时没有出售中的商品，点击“出售怪物”发布吧</view>
+  <view class="bottom-note">— 逛到这里，去和藏家聊聊吧 —</view>
+</view>
+<include src="../../utils/timelineCover.wxml" />

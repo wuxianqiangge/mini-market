@@ -1,0 +1,43 @@
+<view wx:if="{{needsRegistration}}" style="margin:160rpx 28rpx 24rpx;padding:28rpx;border-radius:18rpx;background:#edf2e6;color:#304b32;font-size:27rpx;"><text>登录后查看个人业务；不注册也可返回首页浏览。</text><button bindtap="openRegistration" style="margin-top:20rpx;font-size:27rpx;">注册 / 历史业务登录</button></view>
+<block wx:if="{{!needsRegistration}}">
+<view class="orders-page">
+ <view class="role-tabs"><view class="role-tab {{role==='buyer'?'selected':''}}" data-value="buyer" bindtap="chooseRole">我买到的</view><view class="role-tab {{role==='seller'?'selected':''}}" data-value="seller" bindtap="chooseRole">我卖出的</view></view>
+ <view class="filters"><view class="filter-row"><block wx:for="{{filters}}" wx:key="key"><view wx:if="{{role!=='seller'||item.key!=='CANCELLED'}}" class="filter {{filter===item.key?'active':''}}" data-value="{{item.key}}" bindtap="chooseFilter">{{item.label}}</view></block></view></view>
+ <button wx:if="{{contextNewer}}" bindtap="loadNewerOrders">查看更新的订单</button>
+ <view wx:for="{{orders}}" wx:key="id" id="order-{{item.id}}" class="order-card {{item.id===focusId?'order-focused':''}}">
+  <view class="order-top"><text>{{item.orderCode || item.id}}</text><text class="status state-{{item.status}} {{item.riskHold?'state-risk':''}}">{{item.statusText}}</text></view>
+  <view class="order-product"><image src="{{item.listImage || item.image}}" binderror="onImageError" data-field="orders[{{index}}].listImage" data-original="{{item.image}}" mode="aspectFill" lazy-load/><view class="order-info"><text class="order-title">{{item.title}}</text><text class="order-seller">{{item.counterpartyLabel}}</text><text class="order-price">¥{{item.price}}</text></view></view>
+  <view wx:if="{{item.wechatPaidMinor || item.withdrawablePaidMinor}}" class="payment-summary"><text wx:if="{{item.wechatPaidMinor}}">微信付款 ¥{{item.wechatPaidMinor/100}}</text><text wx:if="{{item.withdrawablePaidMinor}}">收益支付 {{item.withdrawablePaidMinor/100}} 积分</text></view>
+  <view wx:if="{{item.countdown}}" class="order-notice {{item.riskHold?'notice-danger':''}}">{{item.countdown}}</view>
+  <view wx:if="{{item.disputeStatus==='open'}}" class="order-notice">申请原因：{{item.disputeReason}}</view>
+  <view wx:if="{{item.refundProgress}}" class="order-notice state-{{item.status}}">{{item.refundProgress}}</view>
+  <view wx:if="{{item.refundSellerReason}}" class="order-notice">卖家回复：{{item.refundSellerReason}}</view>
+  <view wx:if="{{role==='buyer' && item.refundHint}}" class="order-notice">{{item.refundHint}}</view>
+  <view class="order-actions">
+   <view wx:if="{{item.status==='WAITING_DELIVERY' && role==='seller' && item.disputeStatus!=='open' && !item.riskHold}}" class="action primary" data-id="{{item.id}}" data-status="WAITING_DELIVERY" bindtap="advance">确认已发货</view>
+   <view wx:if="{{item.status==='DELIVERED' && role==='buyer' && item.disputeStatus!=='open' && !item.riskHold}}" class="action primary" data-id="{{item.id}}" data-status="DELIVERED" bindtap="advance">确认收货</view>
+   <block wx:if="{{item.status==='PENDING_PAYMENT' && role==='buyer'}}"><view class="action primary" data-id="{{item.id}}" bindtap="payOrder">去付款</view><view class="action" data-id="{{item.id}}" bindtap="cancelOrder">取消订单</view></block>
+   <view wx:if="{{!item.counterpartyClosed}}" class="action" data-id="{{item.id}}" bindtap="contactCounterparty">{{role==='buyer'?'联系卖家':'联系买家'}}</view>
+   <view wx:if="{{isServer && role==='buyer' && item.status==='COMPLETED' && !item.riskHold}}" class="action primary" data-id="{{item.id}}" bindtap="openReview">评价</view>
+   <view wx:if="{{role==='buyer' && item.canRequestRefund}}" class="action" data-id="{{item.id}}" data-kind="refund" bindtap="openDispute">申请退款</view>
+   <view wx:if="{{role==='buyer' && item.canComplain}}" class="action" data-id="{{item.id}}" data-kind="complaint" bindtap="openDispute">投诉</view>
+   <block wx:if="{{role==='seller' && item.canRespondRefund}}"><view class="action primary" data-id="{{item.id}}" data-action="agree" bindtap="respondRefund">同意退款</view><view class="action danger" data-id="{{item.id}}" data-action="reject" bindtap="respondRefund">拒绝并转平台</view></block>
+   <view wx:if="{{isServer && role==='buyer' && (item.status==='WAITING_DELIVERY'||item.status==='DELIVERED'||item.status==='DISPUTED'||item.status==='REFUNDING')}}" class="action" data-id="{{item.id}}" bindtap="subscribeReminders">微信提醒</view>
+   <view wx:if="{{item.canDelete}}" class="action quiet" data-id="{{item.id}}" bindtap="deleteOrder">删除</view>
+  </view>
+  <view wx:if="{{(item.status==='DISPUTED' && item.refundStage!=='pending_seller') || item.riskHold}}" class="order-notice" bindtap="contactAdmin">联系平台：{{supportWechat}}（点击复制）</view>
+ </view>
+ <view wx:if="{{!orders.length}}" class="empty"><text>暂无相关订单</text><view class="explore" bindtap="goExplore">去集市逛逛</view></view>
+</view>
+<include src="../../utils/paymentSubscription.wxml" />
+<view wx:if="{{reviewOpen}}" class="review-mask"><view class="review-sheet">
+ <text class="review-title">匿名评价商家</text><text class="review-help">请根据真实交易体验评分，评价将影响商家的综合排名。</text>
+ <view class="review-scores"><button wx:for="{{reviewScores}}" wx:key="*this" class="{{reviewScore===item?'chosen':''}}" data-score="{{item}}" bindtap="chooseReviewScore" disabled="{{reviewSubmitting}}">{{item}}分</button></view>
+ <textarea value="{{reviewText}}" maxlength="-1" placeholder="选填，最多50个字符，请勿填写个人信息" bindinput="editReview" disabled="{{reviewSubmitting}}"/>
+ <text class="review-help">{{reviewLength}} / 50 · 提交后不可修改</text>
+ <view class="review-actions"><button bindtap="closeReview" disabled="{{reviewSubmitting}}">暂不评价</button><button class="chosen" bindtap="sendReview" loading="{{reviewSubmitting}}" disabled="{{reviewSubmitting}}">提交评价</button></view>
+</view></view>
+
+</block>
+
+<include src="../../utils/homeShareEntry.wxml" />

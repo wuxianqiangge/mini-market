@@ -1,0 +1,103 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/bounty/index",
+    "pages/message/index",
+    "pages/my/index",
+    "pages/profile/setup",
+    "pages/my/listings/index",
+    "pages/goods/index",
+    "pages/orders/index",
+    "pages/points/index",
+    "pages/points/ledger",
+    "pages/imageCrop/index",
+    "pages/release/index",
+    "pages/search/index",
+    "pages/chat/index",
+    "pages/profile/closed",
+    "pages/legal/index",
+    "pages/official/index"
+  ],
+  "usingComponents": {},
+  "subpackages": [
+    {
+      "root": "pages/commissions",
+      "name": "commissions",
+      "pages": ["hall", "publish", "detail", "mine"]
+    },
+    {
+      "root": "pages/my/info-edit",
+      "name": "edit",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/login",
+      "name": "login",
+      "pages": [
+        "login"
+      ]
+    },
+    {
+      "root": "pages/loginCode",
+      "name": "loginCode",
+      "pages": [
+        "loginCode"
+      ]
+    },
+    {
+      "root": "pages/dataCenter",
+      "name": "dataCenter",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/setting",
+      "name": "setting",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/merchant",
+      "name": "merchant",
+      "pages": [
+        "index"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "开源集市",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "逛逛"
+      },
+      {
+        "pagePath": "pages/bounty/index",
+        "text": "委托悬赏"
+      },
+      {
+        "pagePath": "pages/message/index",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "resolveAlias": {
+    "~/*": "/*"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,18 @@
+<view class="bounty-page">
+ <view class="bounty-heading">发布委托悬赏</view><text class="bounty-intro">免费发布 · 三类合计最多 {{maxActive}} 条有效委托 · 一条悬赏一人接单</text>
+ <view wx:if="{{error}}" class="bounty-error">{{error}}</view>
+ <view wx:if="{{publishedId}}" class="bounty-card"><text class="bounty-title">悬赏已发布</text><text class="bounty-hint">发布记录已保存，无需重复提交。</text><block wx:if="{{reminderTemplate}}"><text class="bounty-description">你是这条悬赏的委托人。授权后，有人接单时你将收到微信提醒，点击可查看详情。</text><text class="bounty-hint">一次授权对应一次提醒。不授权也不影响发布，之后可在委托详情开启。</text><button class="primary" bindtap="enableCommissionReminder" loading="{{reminderBusy}}" disabled="{{reminderBusy}}">开启接单微信提醒</button></block><button bindtap="openPublished" disabled="{{reminderBusy}}">查看已发布的悬赏</button></view>
+ <block wx:elif="{{ready}}">
+ <view class="bounty-tabs"><view wx:for="{{types}}" wx:key="value" class="bounty-tab {{type===item.value?'chosen':''}}" data-type="{{item.value}}" bindtap="chooseType">{{item.label}}</view></view>
+ <view class="bounty-card">
+  <text class="bounty-label">{{type==='monster'?'怪物名称':'委托标题'}} *</text><input class="bounty-input" maxlength="40" value="{{title}}" data-field="title" bindinput="input" placeholder="清楚描述你想找什么" />
+  <text class="bounty-label">{{type==='monster'?'补充说明':'需求描述'}} *</text><textarea class="bounty-textarea" maxlength="800" value="{{description}}" data-field="description" bindinput="input" placeholder="仅发布合理的游戏相关需求，请写清具体约定" />
+  <block wx:if="{{type==='monster'}}"><text class="bounty-label">怪物属性 / 词条条件</text><textarea class="bounty-textarea" maxlength="300" value="{{conditions}}" data-field="conditions" bindinput="input" placeholder="填写需要的属性、词条等条件" /><text class="bounty-label">需要数量（1—99）</text><input class="bounty-input" type="number" value="{{quantity}}" data-field="quantity" bindinput="input" /></block>
+  <block wx:if="{{type==='companion'}}"><text class="bounty-label">所需人数（由一名接单人协调）</text><input class="bounty-input" type="number" value="{{people}}" data-field="people" bindinput="input" /><text class="bounty-label">时间要求 *</text><input class="bounty-input" maxlength="150" value="{{timeRequirement}}" data-field="timeRequirement" bindinput="input" placeholder="例如今晚20:00—22:00" /></block>
+  <text class="bounty-label">悬赏预算（元，可议价）</text><input class="bounty-input" type="digit" value="{{budget}}" data-field="budget" bindinput="input" placeholder="留空为面议" /><text class="bounty-hint">预算仅用于协商，真实交易价格以商品及订单为准。</text>
+  <text class="bounty-label">接单有效期（1—{{maxHours}}小时）</text><input class="bounty-input" type="number" value="{{hours}}" data-field="hours" bindinput="input" /><text class="bounty-hint">无人接单到期后自动关闭并释放名额，已接单的委托继续处理。</text>
+ </view>
+ <text class="bounty-hint">接单后双方自行沟通，由接单人上架商品、发布人自行购买。不会收取发布费、押金或预付款。</text>
+ <button class="primary" bindtap="publish" loading="{{busy}}" disabled="{{busy}}">确认免费发布</button>
+ </block>
+</view><include src="../../utils/homeShareEntry.wxml" />

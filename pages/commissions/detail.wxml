@@ -1,0 +1,50 @@
+<view class="bounty-page bounty-detail">
+ <view wx:if="{{error}}" class="bounty-error">{{error}}<button bindtap="refresh">重新加载</button></view>
+ <block wx:if="{{c}}">
+  <view class="bounty-card detail-summary">
+   <view class="bounty-row"><text class="bounty-type bounty-type-{{c.type}}">{{c.typeLabel}}</text><text class="bounty-status bounty-state-{{c.status}}">{{c.statusLabel}}</text></view>
+   <text class="detail-title">{{c.title}}</text>
+   <view class="detail-summary-bottom"><view><text class="detail-caption">悬赏预算</text><text class="bounty-budget">{{c.budgetText}}</text></view><button wx:if="{{c.moderation==='visible'}}" class="detail-share" open-type="share">分享好友 ↗</button></view>
+   <view wx:if="{{c.moderation!=='visible'}}" class="bounty-error">{{c.moderation==='pending'?'内容待审核，通过后展示在大厅。':'内容已下架，停止新增交易。'}}{{c.moderationReason}}</view>
+  </view>
+
+  <view class="bounty-card detail-next-step">
+   <text class="detail-eyebrow">下一步</text>
+   <block wx:if="{{c.canClaim}}"><text class="detail-section-title">这条悬赏正在等待接单</text><text class="detail-help">先确认需求与预算，接单后再与委托人沟通。</text><button class="primary" bindtap="showClaim" disabled="{{busy}}">{{c.type==='monster'?'我有货，去接单':'我要接单'}}</button></block>
+   <block wx:elif="{{c.isOwner && c.canBuy}}"><text class="detail-section-title">已有人接单，先沟通再购买</text><text class="detail-help">接单人 · {{c.claimant.name}}</text><view class="detail-action-pair"><button class="primary" bindtap="contact">联系接单人</button><button class="detail-outline" bindtap="browseGoods" disabled="{{busy}}">选商品下单 ↓</button></view></block>
+   <block wx:elif="{{c.isClaimant && c.status==='in_progress' && !c.orders.length}}"><text class="detail-section-title">先沟通，再上架约定商品</text><text class="detail-help">请和 {{c.owner.name}} 确认内容与价格，由对方自行购买。</text><view class="detail-action-pair"><button class="primary" bindtap="contact">联系委托人</button><button class="detail-outline" bindtap="publishGood">去上架商品 ↗</button></view></block>
+   <block wx:elif="{{c.orders.length}}"><text class="detail-section-title">已有交易，请按订单继续处理</text><text class="detail-help">进行中 {{c.activeOrders}} 笔 · 已完成 {{c.completedOrders}} / {{c.quantity}} 笔</text><view class="detail-action-pair"><button class="primary" bindtap="scrollOrders">查看关联订单 ↓</button><button wx:if="{{c.isClaimant || (c.isOwner && c.claimant)}}" class="detail-outline" bindtap="contact">联系对方</button></view></block>
+   <block wx:else><text class="detail-section-title">{{c.status==='open'?'等待合适的人来接单':c.statusLabel}}</text><text class="detail-help">{{c.status==='expired' || c.status==='cancelled'?'本条悬赏已结束，历史记录仍可查看。':'查看需求与记录，沟通后再进行交易。'}}</text><button wx:if="{{c.isClaimant || (c.isOwner && c.claimant)}}" class="primary" bindtap="contact">联系{{c.isOwner?'接单人':'委托人'}}</button></block>
+   <text class="detail-safety-note">接单和报价不代表付款，交易以商品订单为准。</text>
+  </view>
+
+  <view wx:if="{{c.canBuy}}" id="commission-goods" class="bounty-card detail-goods-card">
+   <view class="detail-section-head"><text class="detail-section-title">接单人的商品</text><button class="detail-text-button" bindtap="loadGoods" disabled="{{busy}}">{{goodsLoaded?'刷新':'加载'}}商品 ↻</button></view>
+   <text class="detail-help">核对名称、售价与约定后再下单，每次购买一件。</text>
+   <button wx:if="{{!goodsLoaded}}" class="detail-outline" bindtap="loadGoods" disabled="{{busy}}">查看可购买的商品</button>
+   <view wx:for="{{goods}}" wx:key="id" class="detail-product-row" data-id="{{item.id}}" bindtap="openGood"><view class="detail-product-copy"><text class="detail-product-title">{{item.name}}</text><text class="detail-product-price">{{item.price}} 元</text></view><text class="detail-product-buy">查看并购买 ›</text></view>
+   <text wx:if="{{goodsLoaded && !goods.length}}" class="detail-help">对方暂未上架可购买商品，请先联系沟通。</text><button wx:if="{{goodsMore}}" bindtap="moreGoods" disabled="{{busy}}">查看更多商品</button>
+  </view>
+
+  <view wx:if="{{c.orders.length}}" id="commission-orders" class="bounty-card"><text class="detail-section-title">关联订单</text><text class="detail-help">已完成 {{c.completedOrders}} / {{c.quantity}} 笔 · 进行中 {{c.activeOrders}} 笔</text><view wx:for="{{c.orders}}" wx:key="id" class="detail-product-row" data-id="{{item.id}}" bindtap="openOrder"><view class="detail-product-copy"><text class="detail-product-title">{{item.orderCode}}</text><text class="detail-product-price">{{item.priceMinor/100}} 元</text></view><text class="detail-product-buy">查看订单 ›</text></view></view>
+
+  <view class="bounty-card"><text class="detail-section-title">委托需求</text><text class="bounty-description detail-demand">{{c.description}}</text><view class="detail-facts"><view wx:if="{{c.details.conditions}}" class="detail-fact detail-fact-wide"><text>怪物条件</text><text>{{c.details.conditions}}</text></view><view wx:if="{{c.type==='monster'}}" class="detail-fact"><text>需要数量</text><text>{{c.quantity}} 件</text></view><view wx:if="{{c.details.people}}" class="detail-fact"><text>所需人数</text><text>{{c.details.people}} 人 · 单人协调</text></view><view wx:if="{{c.details.timeRequirement}}" class="detail-fact"><text>时间要求</text><text>{{c.details.timeRequirement}}</text></view><view class="detail-fact"><text>委托人</text><text>{{c.owner.name}}</text></view><view class="detail-fact detail-fact-wide"><text>招募截止</text><text>{{c.expiryText}}</text></view><view class="detail-fact detail-fact-wide"><text>发布时间</text><text>{{c.createdText}}</text></view></view></view>
+
+  <view wx:if="{{c.response}}" class="bounty-card"><view class="detail-section-head"><text class="detail-section-title">接单记录</text><text class="bounty-status">{{c.response.status==='active'?'接单中':'已撤回'}}</text></view><text class="detail-response-name">{{c.response.name}}</text><text class="bounty-description">{{c.response.note}}</text><text class="detail-quote">{{c.response.quoteMinor===null?'报价面议':'沟通报价 '+c.response.quoteMinor/100+' 元'}}</text><button wx:if="{{c.canWithdraw}}" class="detail-text-button" bindtap="editResponse">修改接单说明 ›</button></view>
+
+  <view wx:if="{{c.isOwner && c.reminder.configured && (c.status==='open' || c.status==='in_progress')}}" class="bounty-card detail-reminder-card"><view class="detail-section-head"><text class="detail-section-title">接单微信提醒</text><text class="detail-reminder-state">{{c.reminder.remaining>0?'已开启':'待授权'}}</text></view><text wx:if="{{!c.reminder.remaining}}" class="bounty-reminder-warning">请完成授权，确认按钮变为绿色“已开启”，才能接收本条悬赏的接单微信提醒。</text><text wx:else class="detail-help">已授权一次提醒，站内系统私信仍会保留。</text><button class="{{c.reminder.remaining>0?'bounty-reminder-enabled':'primary'}}" bindtap="enableCommissionReminder" loading="{{reminderBusy}}" disabled="{{reminderBusy || c.reminder.remaining>0}}">{{c.reminder.remaining>0?'✓ 已开启接单微信提醒':'开启接单微信提醒'}}</button></view>
+
+  <view class="detail-management"><button wx:if="{{c.isClaimant && c.status==='in_progress' && c.orders.length}}" bindtap="publishGood">上架其他约定商品</button><button wx:if="{{c.canCancel}}" data-action="cancel" bindtap="action" disabled="{{busy}}">取消剩余需求</button><button wx:if="{{c.canWithdraw}}" data-action="withdraw" bindtap="action" disabled="{{busy}}">放弃接单</button><button wx:if="{{c.isOwner && (c.status==='expired' || c.status==='cancelled' || c.status==='completed')}}" bindtap="republish">重新发布</button></view>
+ </block>
+</view>
+<view wx:if="{{claimForm}}" class="bounty-modal"><view class="bounty-dialog"><view class="bounty-dialog-head"><text class="bounty-title">{{editing?'修改接单说明':'确认接单'}}</text><button class="bounty-dialog-close" bindtap="closeForm" disabled="{{busy}}" aria-label="关闭接单弹窗">×</button></view><view class="bounty-dialog-body"><text class="bounty-hint">接单成功后双方会收到系统提醒，请自行沟通、上架和购买。不会自动下单或扣款。</text><text class="bounty-label">报价（元，默认雇主原价）</text><input class="bounty-input" type="digit" value="{{quote}}" placeholder="{{c.quotePlaceholder}}" placeholder-style="color:#92998d;" data-field="quote" bindinput="input" /><text class="bounty-hint">{{c.budgetMinor===null?'雇主未设价格，可填写报价或留空面议。':'留空按雇主发布价接单，也可输入其他报价。'}}实际交易价格以商品订单为准。</text><text class="bounty-label">接单说明 *</text><textarea class="bounty-textarea" maxlength="300" value="{{note}}" data-field="note" bindinput="input" placeholder="介绍你能提供的内容" /><view class="bounty-actions"><button bindtap="closeForm" disabled="{{busy}}">暂不接单</button><button class="primary" bindtap="claim" loading="{{busy}}" disabled="{{busy}}">{{editing?'保存说明':'确认接单并提醒双方'}}</button></view></view></view></view>
+<include src="../../utils/homeShareEntry.wxml" />
+
+<include src="../../utils/timelineCover.wxml" />
+
+
+
+<view wx:if="{{reminderPrompt && c}}" class="bounty-modal"><view class="bounty-dialog"><view class="bounty-dialog-head"><text class="bounty-title">发布成功，开启微信提醒</text><button class="bounty-dialog-close" bindtap="closeReminderPrompt" disabled="{{reminderBusy}}" aria-label="关闭微信提醒提示">×</button></view><view class="bounty-dialog-body"><text class="bounty-description">你是这条悬赏的委托人。开启后，有人接单时将向你的微信发送提醒。</text><text class="bounty-reminder-warning">请完成授权，确认下方按钮变为绿色“已开启”，才能接收本条悬赏的接单微信提醒。</text><button class="{{c.reminder.remaining>0?'bounty-reminder-enabled':'primary'}}" bindtap="enableCommissionReminder" loading="{{reminderBusy}}" disabled="{{reminderBusy || c.reminder.remaining>0}}">{{c.reminder.remaining>0?'✓ 已开启接单微信提醒':'授权并开启微信提醒'}}</button><text class="bounty-hint">一次授权对应一次提醒。实际送达以微信为准；未授权也不影响悬赏发布。</text><button bindtap="closeReminderPrompt" disabled="{{reminderBusy}}">{{c.reminder.remaining>0?'完成，查看委托':'稍后开启'}}</button></view></view></view>
+
+
+

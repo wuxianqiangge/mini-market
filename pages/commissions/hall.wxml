@@ -1,0 +1,2 @@
+<view class="bounty-page"><text class="bounty-title">委托悬赏</text><button bindtap="openBounty">进入底部委托悬赏窗口</button></view>
+<include src="../../utils/homeShareEntry.wxml" />

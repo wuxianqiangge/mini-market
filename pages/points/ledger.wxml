@@ -1,0 +1,12 @@
+<view wx:if="{{needsRegistration}}" style="margin:160rpx 28rpx 24rpx;padding:28rpx;border-radius:18rpx;background:#edf2e6;color:#304b32;font-size:27rpx;"><text>登录后查看个人业务；不注册也可返回首页浏览。</text><button bindtap="openRegistration" style="margin-top:20rpx;font-size:27rpx;">注册 / 历史业务登录</button></view>
+<block wx:if="{{!needsRegistration}}">
+<view class="page"><view class="hint page-hint">查看每笔操作前后的积分。冻结中的积分暂不可用。</view><view wx:for="{{items}}" wx:key="id" class="row">
+ <view class="row-head"><text class="title">{{item.title}}</text><text class="delta tone-{{item.display.tone}}">{{item.display.changeText}}</text></view>
+ <view class="balance-label">{{item.display.balanceLabel}}</view><view class="balance-change"><text>{{item.display.beforeText}}</text><text class="arrow">→</text><text class="tone-{{item.display.tone}}">{{item.display.afterText}}</text><text class="unit">积分</text></view>
+ <view wx:if="{{item.display.note}}" class="note">{{item.display.note}}</view><view class="meta">{{item.referenceCode}} · {{item.time}}</view>
+ <view class="links"><view data-id="{{item.id}}" bindtap="detail">{{expanded===item.id?'收起明细':'查看明细'}} ›</view><view wx:if="{{item.order_id}}" data-order="{{item.order_id}}" data-role="{{item.order_role}}" bindtap="openOrder">关联订单 ›</view></view>
+ <view wx:if="{{expanded===item.id}}" class="detail"><view wx:for="{{details}}" wx:for-item="line" wx:key="*this">{{line}}</view></view>
+ </view><view class="hint">{{loading?'正在读取…':more?'上拉查看更多':items.length?'已显示全部记录':'暂无积分记录'}}</view></view>
+</block>
+
+<include src="../../utils/homeShareEntry.wxml" />

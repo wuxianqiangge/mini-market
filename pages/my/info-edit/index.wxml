@@ -1,0 +1,3 @@
+<t-navbar title="资料设置" left-arrow /><view style="padding:48rpx"><view style="margin-bottom:32rpx">开源集市仅支持设置昵称和头像，不采集此模板中的性别、生日、地址等资料。请使用实际资料设置入口。</view><t-button theme="primary" block bindtap="openProfile">设置昵称与头像</t-button></view>
+
+<include src="../../../utils/homeShareEntry.wxml" />

@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh Mini Market internal status every five minutes
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=5min
+AccuracySec=15s
+Persistent=true
+Unit=mini-market-monitor.service
+
+[Install]
+WantedBy=timers.target

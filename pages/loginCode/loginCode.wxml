@@ -1,0 +1,4 @@
+<t-navbar title="登录说明" left-arrow />
+<view class="page login-code"><view class="login-code__title">短信登录未提供</view><view class="login-code__tips">开源集市使用微信登录。此页面不会发送短信或核验验证码，请返回微信登录入口。</view><view class="login-code__button"><t-button theme="primary" size="large" block bindtap="goToLogin">前往微信登录</t-button></view></view>
+
+<include src="../../utils/homeShareEntry.wxml" />

@@ -1,0 +1,16 @@
+[Unit]
+Description=Mini Market payment expiry, shipping reminders and receipt settlement
+After=postgresql.service
+[Service]
+Type=oneshot
+User=mini-market
+Group=mini-market
+WorkingDirectory=/opt/mini-market/server
+EnvironmentFile=/etc/mini-market/server.env
+ExecStart=/opt/node24/bin/node /opt/mini-market/server/src/order-worker.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=384M
+TimeoutStartSec=120

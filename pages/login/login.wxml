@@ -1,0 +1,4 @@
+<t-navbar title="开源集市" left-arrow />
+<view class="page login"><view class="login__title">微信登录开源集市</view><view class="login__content"><view class="login__tips">使用微信账户建立集市身份，昵称和头像由你设置。平台不提供手机号、密码或短信验证码登录。</view><view class="login__button"><t-button theme="primary" size="large" block loading="{{loading}}" disabled="{{loading}}" bindtap="login">微信登录</t-button></view><t-button variant="text" bindtap="openRules">查看隐私与交易说明</t-button></view></view>
+
+<include src="../../utils/homeShareEntry.wxml" />

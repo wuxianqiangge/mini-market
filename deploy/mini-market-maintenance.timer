@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily Mini Market maintenance
+[Timer]
+OnCalendar=*-*-* 04:00:00 Asia/Shanghai
+RandomizedDelaySec=5m
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,1 @@
+page{background:#f7f6f2;color:#344331}.closed-page{padding:150rpx 50rpx;display:flex;flex-direction:column;align-items:center;gap:36rpx}.closed-symbol{font-size:66rpx}.closed-title{font-size:38rpx;font-weight:600}.closed-copy{font-size:28rpx;line-height:1.9;color:#7a8573;text-align:center}

@@ -1,0 +1,18 @@
+<view class="bounty-page bounty-hall">
+ <view wx:if="{{hidden}}" class="bounty-empty"><text class="bounty-empty-title">暂无委托</text></view>
+ <block wx:else>
+ <view class="bounty-hall-header"><view><text class="bounty-eyebrow">一起玩 · 有人回应</text><view class="bounty-heading">委托悬赏<text class="bounty-free-label">免费</text></view></view><button class="primary bounty-publish-button" bindtap="publish">＋ 发布悬赏</button></view>
+ <text class="bounty-intro">找怪物、找陪陪，或者发布其他游戏需求，让有能力的人主动接单。</text>
+ <view class="bounty-filter-bar"><view class="bounty-tabs bounty-categories"><view class="bounty-tab {{type==='all'?'chosen':''}}" data-type="all" bindtap="chooseType">全部</view><view wx:for="{{types}}" wx:key="value" class="bounty-tab {{type===item.value?'chosen':''}}" data-type="{{item.value}}" bindtap="chooseType">{{item.short}}</view></view><button class="bounty-my-button" bindtap="mine">我的委托 ›</button></view>
+ <view class="bounty-list-toolbar"><text class="bounty-list-label">发现需要你的委托</text><view class="bounty-sort"><view class="bounty-sort-option {{sort==='latest'?'selected':''}}" data-sort="latest" bindtap="chooseSort">最新</view><view class="bounty-sort-option {{sort==='expiry'?'selected':''}}" data-sort="expiry" bindtap="chooseSort">即将到期</view></view></view>
+ <view wx:if="{{error}}" class="bounty-error">{{error}}<button bindtap="refresh">重试</button></view>
+ <view wx:for="{{items}}" wx:key="id" class="bounty-card bounty-list-card" hover-class="bounty-card-pressed" data-id="{{item.id}}" bindtap="openDetail">
+  <view class="bounty-compact-heading"><text class="bounty-type bounty-type-{{item.type}}">{{item.typeLabel}}</text><text class="bounty-title">{{item.title}}</text><text class="bounty-budget">{{item.budgetText}}</text></view>
+  <text class="bounty-description bounty-clamp-one">{{item.description}}<text wx:if="{{item.details.conditions}}"> · {{item.details.conditions}}</text><text wx:if="{{item.details.timeRequirement}}"> · {{item.details.timeRequirement}}</text></text>
+  <view class="bounty-compact-footer"><view class="bounty-compact-meta"><text class="bounty-status bounty-state-open">{{item.statusLabel}}</text><text class="bounty-expiry">{{item.remainingText}}</text></view><text class="bounty-claim-link">{{item.type==='monster'?'我有货':'我要接单'}} <text>↗</text></text></view>
+ </view>
+ <view wx:if="{{!items.length && !busy && !error}}" class="bounty-empty"><text class="bounty-empty-symbol">✦</text><text class="bounty-empty-title">下一条需求，就从你开始</text><text>暂时没有有效悬赏，免费发布，等懂你的人来接单。</text><button bindtap="publish">发布我的需求</button></view>
+ <button wx:if="{{more}}" bindtap="fetchMore" disabled="{{busy}}">{{busy?'加载中…':'查看更多悬赏'}}</button><text wx:if="{{busy}}" class="bounty-hint">正在加载…</text>
+ </block>
+</view>
+

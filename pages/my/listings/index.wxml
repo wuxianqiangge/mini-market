@@ -1,0 +1,28 @@
+<view wx:if="{{needsRegistration}}" style="margin:160rpx 28rpx 24rpx;padding:28rpx;border-radius:18rpx;background:#edf2e6;color:#304b32;font-size:27rpx;"><text>登录后查看个人业务；不注册也可返回首页浏览。</text><button bindtap="openRegistration" style="margin-top:20rpx;font-size:27rpx;">注册 / 历史业务登录</button></view>
+<block wx:if="{{!needsRegistration}}">
+<import src="/components/merchant-reminder-prompt/index.wxml"/>
+<view class="listings-page">
+  <view class="page-heading"><text>我发布的</text><text>查看并编辑你发布的藏品</text></view>
+  <view wx:if="{{merchantNoticeEnabled}}" class="merchant-notice"><text>每次授权可发送一次新订单提醒。以下为平台记录的预计次数，微信额度按用户和模板共享，以实际发送结果为准。旧版未按商品记录的授权不计入这里。</text></view>
+  <view class="listing-tabs"><view class="listing-tab {{selectedStatus==='on-sale'?'selected':''}}" data-status="on-sale" bindtap="chooseStatus">出售中（{{sellingCount}}）</view><view class="listing-tab {{selectedStatus==='off-shelf'?'selected':''}}" data-status="off-shelf" bindtap="chooseStatus">已下架（{{unlistedCount}}）</view></view>
+  <button wx:if="{{selectedStatus==='off-shelf' && goods.length}}" bindtap="deleteListing">清空已下架</button>
+  <view wx:if="{{goods.length}}" class="listing-list">
+    <view wx:for="{{goods}}" wx:key="id" class="listing-card">
+      <image class="listing-image" src="{{item.listImage || item.image}}" binderror="onImageError" data-field="goods[{{index}}].listImage" data-original="{{item.image}}" mode="aspectFill" lazy-load data-id="{{item.id}}" bindtap="openGood" />
+      <view class="listing-main" data-id="{{item.id}}" bindtap="openGood">
+        <text class="listing-name">{{item.name}}</text>
+        <text class="listing-meta">{{item.category}} · {{item.statusLabel}} · 发布于 {{item.createdAtText}}</text>
+        <view class="listing-bottom"><text class="listing-price">¥{{item.price}}</text><text class="listing-stock">{{item.stockLabel}}</text></view>
+      </view>
+      <view wx:if="{{merchantNoticeEnabled}}" class="product-notice"><view><text>新订单微信提醒</text><text>已授权 {{item.noticeGranted || 0}} 次 · 预计可提醒 {{item.noticeRemaining || 0}} 次</text><text wx:if="{{item.listingStatus==='on-sale' && item.noticeMissing>0}}" class="notice-shortage">按当前库存，还需补充 {{item.noticeMissing}} 次</text></view><button wx:if="{{item.listingStatus==='on-sale'}}" disabled="{{!item.noticeMissing}}" data-id="{{item.id}}" catchtap="enableOrderNotice">{{item.noticeMissing>0?'补充授权':'授权已足'}}</button></view>
+      <view class="listing-actions"><view wx:if="{{item.listingStatus==='off-shelf'}}" class="status-button" data-id="{{item.id}}" catchtap="deleteListing">删除</view><view class="edit-button" data-id="{{item.id}}" catchtap="editGood">编辑</view><view class="status-button {{item.listingStatus==='off-shelf'?'relist-button':''}}" data-id="{{item.id}}" catchtap="toggleListing">{{item.actionLabel}}</view></view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><text class="empty-mark">✦</text><text>{{selectedStatus==='on-sale'?'暂无出售中的藏品':'暂无已下架的藏品'}}</text><button wx:if="{{selectedStatus==='on-sale'}}" class="publish-button" bindtap="publish">发布藏品</button></view>
+</view>
+
+<template is="merchantReminderPrompt" data="{{merchantReminderPrompt,merchantReminderBusy,merchantReminderRemaining,merchantReminderAccepted,merchantReminderTitle,merchantReminderDescription}}"/>
+
+</block>
+
+<include src="../../../utils/homeShareEntry.wxml" />

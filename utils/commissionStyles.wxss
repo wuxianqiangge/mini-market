@@ -1,0 +1,124 @@
+page{background:#f8f6f0;color:#203d32;}
+.bounty-page{padding:24rpx 28rpx 44rpx;}
+.bounty-heading{font-size:38rpx;line-height:1.3;font-weight:700;margin:10rpx 0 14rpx;letter-spacing:1rpx;}
+.bounty-intro{display:block;font-size:24rpx;line-height:1.65;color:#63756a;margin:10rpx 0 22rpx;}
+.bounty-eyebrow{font-size:20rpx;line-height:1.4;letter-spacing:2rpx;color:#7a8b7d;}
+.bounty-hall-header{display:flex;align-items:center;justify-content:space-between;gap:12rpx;}
+.bounty-hall-header .bounty-heading{display:flex;align-items:center;gap:14rpx;margin:8rpx 0 4rpx;white-space:nowrap;}
+.bounty-free-label{padding:3rpx 10rpx;border-radius:7rpx;background:#f8e9d1;color:#9a501f;font-size:19rpx;line-height:1.5;font-weight:500;letter-spacing:0;}
+.bounty-tabs{display:flex;gap:10rpx;flex-wrap:wrap;margin:18rpx 0;}
+.bounty-tab{box-sizing:border-box;padding:14rpx 22rpx;line-height:1.4;border-radius:14rpx;background:#eeeee5;color:#637166;font-size:25rpx;white-space:nowrap;}
+.bounty-tab.chosen{background:#203d32;color:#fff;font-weight:600;box-shadow:0 4rpx 10rpx rgba(32,61,50,.08);}
+.bounty-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12rpx;padding-bottom:14rpx;border-bottom:1rpx solid #e7e8dd;}
+.bounty-categories{margin:0;flex-wrap:nowrap;gap:6rpx;}
+.bounty-categories .bounty-tab{padding:14rpx 19rpx;}
+.bounty-my-link{font-size:23rpx;line-height:1.5;color:#436c51;white-space:nowrap;padding:12rpx 0 12rpx 8rpx;}
+.bounty-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12rpx;margin:16rpx 0 6rpx;}
+.bounty-list-label{font-size:22rpx;color:#7c867b;}
+.bounty-sort{display:flex;gap:8rpx;}
+.bounty-sort-option{font-size:22rpx;line-height:1.5;color:#6f7c6b;padding:12rpx 6rpx;white-space:nowrap;}
+.bounty-sort-option.selected{color:#254a37;font-weight:600;}
+.bounty-actions{display:flex;gap:12rpx;margin:18rpx 0;flex-wrap:wrap;}
+.bounty-actions button{flex:1;min-width:180rpx;margin:0;}
+.bounty-page button,.bounty-dialog button{box-sizing:border-box;min-height:80rpx;padding:14rpx 24rpx;background:#edf0e7;color:#365c44;font-size:26rpx;font-weight:500;border-radius:16rpx;line-height:1.8;}
+.bounty-page button:after,.bounty-dialog button:after{border:0;}
+.bounty-page button.primary,.bounty-dialog button.primary{background:#bc5428;color:#fff;box-shadow:0 6rpx 16rpx rgba(161,75,34,.12);}
+.bounty-page button[disabled],.bounty-dialog button[disabled]{opacity:.5;}
+.bounty-page .bounty-publish-button{flex:none;margin:0;padding:14rpx 20rpx;min-height:72rpx;font-size:24rpx;border-radius:18rpx;white-space:nowrap;}
+.bounty-card{background:#fff;padding:26rpx;border:1rpx solid #eae9df;border-radius:24rpx;margin:16rpx 0;box-shadow:0 6rpx 20rpx rgba(34,58,42,.025);}
+.bounty-list-card{padding:18rpx 22rpx;margin:10rpx 0;border-radius:18rpx;overflow:hidden;}
+.bounty-compact-heading{display:flex;align-items:center;gap:10rpx;min-width:0;}
+.bounty-compact-heading .bounty-type{flex:none;font-size:19rpx;padding:3rpx 8rpx;}
+.bounty-compact-heading .bounty-title{flex:1;min-width:0;margin:0;font-size:29rpx;line-height:1.5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.bounty-compact-heading .bounty-budget{flex:none;font-size:29rpx;white-space:nowrap;}
+.bounty-list-card .bounty-description{margin:8rpx 0 6rpx;font-size:24rpx;line-height:1.5;}
+.bounty-compact-footer{display:flex;align-items:center;justify-content:space-between;gap:12rpx;min-width:0;}
+.bounty-compact-meta{display:flex;align-items:center;gap:12rpx;flex:1;min-width:0;}
+.bounty-compact-meta .bounty-status{flex:none;font-size:20rpx;}
+.bounty-expiry{min-width:0;font-size:20rpx;color:#747f6d;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.bounty-compact-footer .bounty-claim-link{padding:8rpx 14rpx;font-size:22rpx;border-radius:10rpx;}
+.bounty-card-pressed{background:#fffcf7;}
+.bounty-row{display:flex;justify-content:space-between;gap:16rpx;align-items:center;}
+.bounty-type{font-size:21rpx;line-height:1.5;color:#436849;background:#edf3e9;padding:5rpx 12rpx;border-radius:8rpx;}
+.bounty-type-companion{background:#fff0df;color:#946024;}
+.bounty-type-other{background:#edf0f7;color:#596a8b;}
+.bounty-status{font-size:22rpx;line-height:1.5;color:#6a7e6d;}
+.bounty-state-open{color:#48754d;}
+.bounty-state-open:before{content:'';display:inline-block;width:8rpx;height:8rpx;border-radius:50%;background:#5e8b5c;margin-right:8rpx;vertical-align:middle;}
+.bounty-title{display:block;font-size:32rpx;line-height:1.45;font-weight:600;margin:16rpx 0 10rpx;color:#203d32;word-break:break-all;}
+.bounty-description{display:block;white-space:pre-wrap;word-break:break-all;font-size:26rpx;line-height:1.7;color:#5e6e62;}
+.bounty-clamp-two{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.bounty-clamp-one{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.bounty-meta{display:block;font-size:23rpx;color:#6d7869;margin-top:10rpx;line-height:1.6;word-break:break-all;}
+.bounty-budget{font-size:34rpx;line-height:1.4;font-weight:700;color:#b44d20;}
+.bounty-small-note{display:block;font-size:19rpx;color:#78816f;margin-top:2rpx;}
+.bounty-card-footer{display:flex;justify-content:space-between;align-items:center;gap:12rpx;margin:22rpx 0 18rpx;}
+.bounty-claim-link{color:#34553c;background:#edf2e7;font-size:24rpx;font-weight:600;padding:13rpx 18rpx;line-height:1.5;border-radius:13rpx;white-space:nowrap;flex:none;}
+.bounty-claim-link text{color:#b55c2d;margin-left:8rpx;}
+.bounty-card-time{display:flex;justify-content:space-between;gap:14rpx;margin:0 -26rpx;padding:14rpx 26rpx;background:#fbfbf6;font-size:20rpx;line-height:1.5;color:#747f6d;}
+.bounty-card-time text:first-child{color:#697f58;}
+.bounty-error{padding:20rpx;background:#fff0ea;color:#a8422c;border:1rpx solid #f0d4c6;border-radius:16rpx;line-height:1.7;font-size:25rpx;white-space:pre-wrap;margin:14rpx 0;}
+.bounty-empty{padding:40rpx 28rpx;margin:20rpx 0;background:#fff;border:1rpx dashed #dddfd1;border-radius:24rpx;text-align:center;color:#85907e;font-size:24rpx;line-height:1.7;}
+.bounty-empty-symbol{display:block;font-size:48rpx;color:#c38b4e;line-height:1.4;}
+.bounty-empty-title{display:block;color:#3e5b43;font-size:28rpx;font-weight:600;margin:12rpx 0;}
+.bounty-empty button{margin:22rpx auto 0;max-width:320rpx;min-height:68rpx;}
+.bounty-label{display:block;font-size:27rpx;font-weight:600;color:#304d39;margin:24rpx 0 12rpx;}
+.bounty-input,.bounty-textarea{box-sizing:border-box;width:100%;background:#fafaf5;border:1rpx solid #e2e6da;border-radius:14rpx;padding:20rpx;font-size:27rpx;color:#263f30;}
+.bounty-input{height:84rpx;}
+.bounty-textarea{height:210rpx;line-height:1.6;}
+.bounty-hint{display:block;color:#6c7a65;font-size:23rpx;line-height:1.7;margin:14rpx 0;}
+.bounty-separator{border-top:1rpx solid #e8ebdf;margin-top:22rpx;padding-top:16rpx;}
+.bounty-modal{position:fixed;inset:0;background:rgba(18,35,26,.48);display:flex;align-items:center;justify-content:center;padding:28rpx;z-index:1000;}
+.bounty-dialog{max-height:82vh;width:100%;box-sizing:border-box;border-radius:28rpx;background:#fff;overflow:hidden;box-shadow:0 20rpx 80rpx rgba(0,0,0,.12);}
+.bounty-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:20rpx 20rpx 12rpx 30rpx;border-bottom:1rpx solid #edf0e7;}
+.bounty-dialog-head .bounty-title{margin:0;}
+.bounty-dialog .bounty-dialog-close{display:flex;align-items:center;justify-content:center;flex:none;width:88rpx;height:88rpx;min-height:88rpx;padding:0;margin:0;background:transparent;color:#728171;font-size:44rpx;font-weight:400;line-height:1;border-radius:50%;box-shadow:none;}
+.bounty-dialog-body{box-sizing:border-box;max-height:calc(82vh - 122rpx);overflow-y:auto;padding:4rpx 30rpx calc(18rpx + env(safe-area-inset-bottom));}
+.bounty-dialog .bounty-hint{margin-top:18rpx;}
+.bounty-dialog .bounty-actions{margin-bottom:10rpx;}
+.bounty-link{color:#356440;font-size:26rpx;line-height:2.2;}
+.bounty-state-completed{color:#267848;}
+.bounty-state-expired,.bounty-state-cancelled{color:#a46c59;}
+
+
+
+.bounty-reminder-warning{display:block;margin:18rpx 0;color:#bb342b;font-size:25rpx;font-weight:600;line-height:1.65;}
+.bounty-page button.bounty-reminder-enabled,.bounty-dialog button.bounty-reminder-enabled{background:#267343;color:#fff;opacity:1;box-shadow:none;}
+/* Commission detail: current state and actions precede supporting information. */
+.bounty-detail .bounty-card{padding:24rpx;margin:14rpx 0;}
+.detail-summary{border-top:5rpx solid #315640;}
+.detail-title{display:block;margin:16rpx 0;font-size:36rpx;font-weight:700;line-height:1.4;word-break:break-all;}
+.detail-summary-bottom{display:flex;align-items:center;justify-content:space-between;gap:16rpx;}
+.detail-caption{font-size:21rpx;color:#7b8575;margin-right:12rpx;}
+.bounty-detail button.detail-share{min-height:60rpx;padding:6rpx 8rpx;margin:0;background:transparent;color:#6d7c69;font-size:23rpx;box-shadow:none;}
+.detail-next-step{border-color:#e8d8c5;background:#fffcf6;}
+.detail-eyebrow{display:block;margin-bottom:8rpx;font-size:21rpx;font-weight:600;color:#b05226;letter-spacing:1rpx;}
+.detail-section-title{display:block;margin:0;font-size:29rpx;line-height:1.5;font-weight:600;color:#254833;}
+.detail-help{display:block;margin:10rpx 0 16rpx;font-size:24rpx;line-height:1.65;color:#6c7c66;}
+.detail-action-pair{display:flex;gap:12rpx;margin-top:16rpx;}
+.detail-action-pair button{flex:1;min-width:0;margin:0;padding:14rpx 12rpx;font-size:26rpx;white-space:nowrap;}
+.bounty-detail button.detail-outline{background:#fff;color:#2f6945;border:1rpx solid #7b9a76;box-shadow:none;}
+.detail-safety-note{display:block;margin-top:16rpx;font-size:21rpx;line-height:1.6;color:#847f6c;}
+.detail-section-head{display:flex;align-items:center;justify-content:space-between;gap:12rpx;}
+.bounty-detail button.detail-text-button{margin:0;padding:6rpx 0;min-height:54rpx;background:transparent;color:#477249;font-size:23rpx;white-space:nowrap;box-shadow:none;}
+.detail-product-row{display:flex;align-items:center;justify-content:space-between;gap:16rpx;padding:20rpx 0;border-top:1rpx solid #eceee3;}
+.detail-product-row:last-child{padding-bottom:0;}
+.detail-product-copy{flex:1;min-width:0;}
+.detail-product-title{display:block;font-size:27rpx;font-weight:600;color:#294a36;line-height:1.5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.detail-product-price{display:block;font-size:27rpx;color:#b14b24;font-weight:600;line-height:1.5;margin-top:6rpx;}
+.detail-product-buy{flex:none;padding:12rpx 14rpx;border:1rpx solid #e4c7af;border-radius:12rpx;background:#fff7ec;color:#a54722;font-size:23rpx;font-weight:600;white-space:nowrap;}
+.detail-demand{margin:16rpx 0;}
+.detail-facts{display:flex;flex-wrap:wrap;gap:0 24rpx;border-top:1rpx solid #edefe6;margin-top:14rpx;padding-top:6rpx;}
+.detail-fact{display:flex;flex-direction:column;gap:4rpx;box-sizing:border-box;width:calc(50% - 12rpx);padding:12rpx 0;min-width:0;}
+.detail-fact-wide{width:100%;flex-direction:row;align-items:flex-start;gap:20rpx;}
+.detail-fact text:first-child{font-size:22rpx;color:#84907c;flex:none;}
+.detail-fact text:last-child{font-size:24rpx;line-height:1.5;color:#52664d;word-break:break-all;}
+.detail-response-name{display:block;margin:14rpx 0 8rpx;font-size:25rpx;font-weight:600;color:#506b4b;}
+.detail-quote{display:block;margin:12rpx 0 0;font-size:24rpx;color:#a55a30;}
+.detail-reminder-card .detail-section-title{font-size:27rpx;}
+.detail-reminder-state{font-size:22rpx;color:#5b7653;white-space:nowrap;}
+.detail-reminder-card .bounty-reminder-warning{font-size:23rpx;margin:12rpx 0;}
+.detail-reminder-card button{min-height:66rpx;padding:10rpx 18rpx;font-size:24rpx;}
+.detail-management{display:flex;justify-content:center;gap:24rpx;flex-wrap:wrap;margin:20rpx 0 0;}
+.bounty-detail .detail-management button{margin:0;padding:8rpx 14rpx;min-height:54rpx;font-size:23rpx;color:#a65543;background:transparent;}
+.bounty-hall button.bounty-my-button{flex:none;margin:0;min-height:64rpx;padding:12rpx 16rpx;border-radius:13rpx;border:1rpx solid #21623f;line-height:1.5;background:#28754d;color:#fff;font-size:23rpx;font-weight:600;white-space:nowrap;box-shadow:0 4rpx 10rpx rgba(32,105,65,.12);}

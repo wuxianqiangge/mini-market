@@ -1,0 +1,13 @@
+const market=require('../../utils/market');
+const time=require('../../utils/beijingTime');
+const names={'purchase':'购买付款','sale-reserved':'订单付款到账并冻结','sale-completed':'订单完成，转入交易收益','sale-refunded':'订单退款','purchase-refunded':'购买退款','withdrawal-reserved':'申请提现并冻结','withdrawal-paid':'提现完成','withdrawal-rejected':'提现退回','admin-correction':'平台账务调整','wechat-paid':'微信付款入账'};
+Page(require('../../utils/homeSharing')('pages/points/ledger',require('../../utils/serverPage')({
+ data:{items:[],more:false,loading:false,expanded:'',details:[]},
+ async detail(e){const id=e.currentTarget.dataset.id;if(this.data.expanded===id){this.setData({expanded:''});return;}if(this.detailBusy)return;this.detailBusy=true;try{const r=await market.loadOwnLedgerEntry(id);const lines=[];for(const l of r.lots)lines.push('来源入账 '+(Number(l.original_amount)/100).toFixed(2)+'，剩余 '+(Number(l.remaining)/100).toFixed(2)+(l.held?'（冻结）':'')+(l.unlock_at?'；解锁 '+time(new Date(l.unlock_at).getTime()):''));for(const a of r.allocations)lines.push('使用 '+(Number(a.amount)/100).toFixed(2)+' 积分，来自 '+(a.order_no?'订单 MM'+String(a.order_no).padStart(6,'0'):'已登记来源')+'；用途 '+(names[a.kind]||({'withdrawal':'提现','purchase':'购买','admin-correction':'账务调整','admin-refund':'售后退款'})[a.kind]||'业务资金转移')+(a.target_order_no?'；去向 MM'+String(a.target_order_no).padStart(6,'0'):a.target_withdrawal_no?'；去向 W'+String(a.target_withdrawal_no).padStart(6,'0'):''));if(r.withdrawal){const w=r.withdrawal;lines.push('提现申请 '+(Number(w.amount)/100).toFixed(2)+'；手续费 '+(Number(w.fee)/100).toFixed(2)+'；实付 '+(Number(w.net)/100).toFixed(2)+'；'+({pending:'待审核',processing:'打款中',paid:'已登记到账',unknown:'结果待核查',failed:'已确认失败',rejected:'已退回'})[w.status]);}if(r.hasMore)lines.push('来源较多，仅显示前100条，请联系平台查询完整记录');this.setData({expanded:id,details:lines.length?lines:['此笔变动的业务来源见上方关联记录。']});}catch(e){market.errorToast(e);}finally{this.detailBusy=false;}},
+ openOrder(e){const id=e.currentTarget.dataset.order;if(id)wx.navigateTo({url:'/pages/orders/index?role='+e.currentTarget.dataset.role+'&orderId='+encodeURIComponent(id)});},
+ onShow(){if(!this.data.items.length){this.cursor=null;this.load();}},onReachBottom(){if(this.data.more)this.load();},
+ async load(){if(this.data.loading)return;this.setData({loading:true});
+  try{const page=await market.loadOwnLedger(this.cursor);this.cursor=page.nextCursor;this.setData({items:[...this.data.items,...page.items.map(r=>{
+   return {...r,title:r.display?.title||names[r.kind]||'积分变动',time:time(new Date(r.created_at).getTime())};})],more:!!page.nextCursor});}catch(e){market.errorToast(e);}finally{this.setData({loading:false});}
+ }
+})));

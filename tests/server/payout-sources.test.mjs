@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {tracePayoutSources} from '../../server/src/payoutSources.js';
+const lot={id:'l1',user_id:'seller',source_kind:'sale-completed',source_reference:'o1',held:false};const order={id:'o1',seller_id:'seller',buyer_id:'buyer',public_no:1,status:'COMPLETED',risk_hold:false,dispute_status:'none',price:'100',payment_spendable:'100',payment_wechat:'100',payment_withdrawable:'0',receipt_amount:'100',refunded:false,snapshot:{title:'办公'}};
+test('verified cash-backed sale provides genuine goods description',async()=>{const r=await tracePayoutSources([{...lot,amount:'100'}],100,{lot:async()=>lot,order:async()=>order,allocations:async()=>[]});assert.equal(r.ok,true);assert.equal(r.productSummary,'办公');});
+test('admin credit and tampered cash receipts cannot become automatic cash payouts',async()=>{assert.equal((await tracePayoutSources([{...lot,source_kind:'admin-credit',amount:'100'}],100,{})).ok,false);assert.equal((await tracePayoutSources([{...lot,amount:'100'}],100,{order:async()=>({...order,receipt_amount:'99'}),allocations:async()=>[]})).ok,false);});
+test('risk, refund and malformed allocations block the whole request',async()=>{for(const bad of [{risk_hold:true},{refunded:true},{status:'REFUNDED'}])assert.equal((await tracePayoutSources([{...lot,amount:'100'}],100,{order:async()=>({...order,...bad}),allocations:async()=>[]})).ok,false);assert.equal((await tracePayoutSources([{...lot,amount:'99'}],100,{})).ok,false);});
+
+test('direct-root budget is a distinct limit and does not pretend funds are inconsistent',async()=>{
+ const roots=Array.from({length:201},(_,i)=>({...lot,id:'root'+i,amount:'1'}));const r=await tracePayoutSources(roots,201,{});assert.equal(r.ok,false);assert.equal(r.code,'WITHDRAWAL_SOURCE_LIMIT');assert.equal(r.limitKind,'roots');assert.equal(r.maxAmountMinor,200);
+});
+test('shared ancestors count once while cycles remain rejected',async()=>{
+ const shared={...lot,id:'ancestor',user_id:'buyer',source_reference:'cash',amount:'1'},roots=Array.from({length:120},(_,i)=>({...lot,id:'root'+i,source_reference:'order'+i,amount:'1'}));let sharedLoads=0;
+ const r=await tracePayoutSources(roots,120,{order:async id=>{if(id==='cash'){sharedLoads++;return {...order,id,seller_id:'buyer',buyer_id:'cash-buyer',price:'120',payment_spendable:'120',payment_wechat:'120',receipt_amount:'120'};}return {...order,id,price:'1',payment_spendable:'0',payment_wechat:'0',payment_withdrawable:'1',receipt_amount:'0'};},allocations:async id=>id==='cash'?[]:[shared]});assert.equal(r.ok,true);assert.equal(sharedLoads,1);
+ const cyclic=await tracePayoutSources([{...lot,amount:'100'}],100,{order:async()=>({...order,buyer_id:'seller',payment_spendable:'0',payment_wechat:'0',payment_withdrawable:'100'}),allocations:async()=>[{...lot,amount:'100'}]});assert.equal(cyclic.ok,false);assert.match(cyclic.reasons.join(''),/循环/);
+});

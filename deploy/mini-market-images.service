@@ -1,0 +1,21 @@
+[Unit]
+Description=Mini Market bounded image maintenance
+After=postgresql.service
+[Service]
+Type=oneshot
+User=mini-market
+Group=mini-market
+WorkingDirectory=/opt/mini-market/server
+EnvironmentFile=/etc/mini-market/server.env
+ExecStart=/usr/bin/flock --shared --wait 120 /run/mini-market-media.lock /opt/node24/bin/node /opt/mini-market/server/src/image-worker.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/mini-market/images /run/mini-market-media.lock
+UMask=0027
+MemoryMax=384M
+CPUQuota=20%
+Nice=10
+IOWeight=10
+TimeoutStartSec=180

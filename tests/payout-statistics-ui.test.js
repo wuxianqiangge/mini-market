@@ -1,0 +1,25 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('withdrawal actual-payout statistics have independent day, month and channel selectors',()=>{
+ const html=fs.readFileSync('server/admin.html','utf8');
+ for(const id of ['payoutStatsPanel','payoutStatsDay','payoutStatsMonth','payoutStatsFrom','payoutStatsTo','payoutStatsChannel','payoutStatsRows'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/微信＋手工/);assert.match(html,/仅微信转账/);assert.match(html,/仅手工转账/);assert.match(html,/按北京时间的确认到账日期统计/);assert.match(html,/record\.net/);assert.match(html,/resetPayoutStats\(\)/);
+});
+test('withdrawal history has an application date range, reset and date-aware pagination request keys',()=>{
+ const html=fs.readFileSync('server/admin.html','utf8');for(const id of ['withdrawalFromDate','withdrawalToDate','clearWithdrawalDates'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/按北京时间的申请时间筛选/);assert.match(html,/const withdrawalListKey=.*withdrawalFromDate.*withdrawalToDate/);assert.match(html,/page:String\(page\),from,to/);assert.match(html,/开始日期不能晚于结束日期/);
+});
+test('statistics coalesce refreshes and ignore an obsolete channel response',async()=>{
+ const html=fs.readFileSync('server/admin.html','utf8'),start=html.indexOf('let payoutStatsVersion='),end=html.indexOf('let withdrawalReload=',start),nodes=new Map();
+ const node=()=>({value:'',textContent:'',style:{},children:[],replaceChildren(){this.children=[];},append(x){this.children.push(x);}}),el=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};el('payoutStatsChannel').value='all';
+ const calls=[],pending=[],ctx={authGeneration:1,selectedSection:'withdrawals',adminListKey:(_kind,fields)=>JSON.stringify(fields),el,preciseAmount:v=>(Number(v)/100).toFixed(2),URLSearchParams,Date,document:{createElement:node},tableCell:(row,value)=>{const c=node();c.textContent=value;row.append(c);return c;},api:path=>{calls.push(path);return new Promise(resolve=>pending.push(resolve));}};
+ vm.runInNewContext(html.slice(start,end),ctx);const first=ctx.loadPayoutStats();el('payoutStatsChannel').value='wechat';const joined=ctx.loadPayoutStats();assert.equal(first,joined);assert.equal(calls.length,1);
+ const report=channel=>({day:'2026-10-22',month:'2026-10',channel,from:'2026-10-01',to:'2026-10-22',daily:{net:'90',count:'1'},monthly:{net:'180',count:'2'},range:{net:'270',count:'3'}});pending.shift()(report('all'));await first;assert.equal(calls.length,2);assert.match(calls[1],/channel=wechat/);assert.equal(el('payoutStatsRows').children.length,0);pending.shift()(report('wechat'));await new Promise(r=>setImmediate(r));assert.equal(el('payoutStatsRows').children.length,3);assert.equal(el('payoutStatsRows').children[0].children[1].textContent,'0.90 元');ctx.resetPayoutStats();assert.equal(el('payoutStatsRows').children.length,0);
+});
+
+test('business table separates cash and points and highlights income columns',async()=>{
+ const html=fs.readFileSync('server/admin.html','utf8'),start=html.indexOf('let feePeriodVersion='),end=html.indexOf('let overviewLoading=',start),nodes=new Map();
+ const node=()=>({value:'',textContent:'',style:{},children:[],replaceChildren(){this.children=[];},append(x){this.children.push(x);}}),el=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
+ for(const id of ['feeDay','feeFrom','feeTo'])el(id).value='2026-10-22';el('feeMonth').value='2026-10';
+ const record={wechatPaid:'100',pointsPaid:'50',pointsRefunded:'10',wechatRefunded:'20',wechatFee:'2',withdrawalRequested:'80',net:'72',fee:'1',platformProfit:'-1'},calls=[],ctx={authGeneration:1,selectedSection:'overview',adminListKey:(_k,f)=>JSON.stringify(f),el,preciseAmount:v=>(Number(v)/100).toFixed(2),URLSearchParams,Date,document:{createElement:node},tableCell:(row,value)=>{const c=node();c.textContent=value;row.append(c);return c;},api:async path=>{calls.push(path);return {business:true,day:'2026-10-22',month:'2026-10',from:'2026-10-22',to:'2026-10-22',daily:record,monthly:record,range:record};}};
+ vm.runInNewContext(html.slice(start,end),ctx);await ctx.loadFeePeriodTable();assert.match(calls[0],/business=1/);assert.match(calls[0],/from=2026-10-22/);const rows=el('feePeriodRows').children;assert.equal(rows.length,3);assert.equal(rows[0].children.length,9);assert.equal(rows[0].children[7].style.color,'var(--green)');assert.match(html,/<th class="finance-income">平台提现手续费（收益）<\/th>/);assert.match(html,/<optgroup label="待处理">/);assert.equal(rows[0].children[2].textContent,'0.50 / 0.10 积分');assert.equal(rows[0].children[8].textContent,'-0.01 元');assert.equal(rows[0].children[8].style.color,'var(--red)');assert.equal(rows[0].children[4].style.color,'var(--warn)');record.platformProfit='0';await ctx.loadFeePeriodTable();assert.equal(el('feePeriodRows').children[0].children[8].style.color,'var(--ink)');record.platformProfit='1';await ctx.loadFeePeriodTable();assert.equal(el('feePeriodRows').children[0].children[8].style.color,'var(--green)');ctx.resetBusinessPeriods();assert.equal(el('feePeriodRows').children.length,0);
+});

@@ -1,0 +1,19 @@
+[Unit]
+Description=Mini Market expired sessions cleanup and financial reconciliation
+After=postgresql.service
+[Service]
+Type=oneshot
+User=mini-market
+Group=mini-market
+WorkingDirectory=/opt/mini-market/server
+EnvironmentFile=/etc/mini-market/server.env
+ExecStart=/opt/node24/bin/node /opt/mini-market/server/src/maintenance.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=128M
+CPUQuota=20%
+Nice=10
+TimeoutStartSec=60
+UMask=0027

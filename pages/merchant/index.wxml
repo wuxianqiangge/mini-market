@@ -1,0 +1,15 @@
+<view class="merchant-page">
+ <view wx:if="{{profile}}">
+  <view class="merchant-head"><image src="{{profile.avatarThumb}}" mode="aspectFill"/><view><text class="name">{{profile.name}}</text><text>{{profile.level==='intermediate'?'中级商户':'初始商户'}}</text></view></view>
+  <view class="metrics"><view><text class="metric">{{profile.averageScore !== null ? profile.averageScore : '暂无评价'}}</text><text>平均满意度 / 5分 · {{profile.reviewCount}}条</text></view><view><text class="metric">{{profile.shippingText}}</text><text>近30天平均确认发货 · {{profile.statsReady ? profile.shipping30Count : '--'}}笔</text></view></view>
+  <text class="hint">发货时长来自近30天完成交易的首次平台确认记录，不代表实际到达时间。</text>
+  <view class="tabs"><button class="{{tab==='goods'?'selected':''}}" data-tab="goods" bindtap="chooseTab">在售商品</button><button class="{{tab==='reviews'?'selected':''}}" data-tab="reviews" bindtap="chooseTab">匿名评价</button></view>
+  <view wx:if="{{tab==='goods'}}" class="goods-grid"><view wx:for="{{goods}}" wx:key="id" class="good" data-id="{{item.id}}" bindtap="openGood"><image lazy-load src="{{item.listImage}}" mode="aspectFill"/><text>{{item.name}}</text><text>¥{{item.price}}</text></view></view>
+  <view wx:else><view wx:for="{{reviews}}" wx:key="id" class="review"><view class="review-meta"><text>匿名买家 · {{item.score}} / 5分</text><text>{{item.date}}</text></view><text>{{item.textHidden?'正文已因违规屏蔽，真实评分保留':item.text || '买家仅评分，未填写文字'}}</text></view></view>
+  <text class="empty" wx:if="{{!loading && !(tab==='goods'?goods.length:reviews.length)}}">{{tab==='goods'?'暂无在售商品':'暂无评价'}}</text>
+  <text class="empty" wx:if="{{hasMore}}">上拉加载更多</text>
+ </view>
+ <text class="empty" wx:if="{{error}}">{{error}}</text><text class="empty" wx:if="{{loading}}">正在读取…</text>
+</view>
+
+<include src="../../utils/homeShareEntry.wxml" />

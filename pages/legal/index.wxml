@@ -1,0 +1,8 @@
+<view class="legal-page" wx:if="{{document}}">
+ <text class="legal-title">{{document.title}}</text><text class="legal-date">版本 {{document.version}} · 更新于 {{document.date}}</text><button size="mini" bindtap="viewVersions">查看已公布版本</button>
+ <view class="legal-section" wx:if="{{document.intro}}"><text class="section-body">{{document.intro}}</text></view>
+ <view class="legal-section {{item.important?'legal-important':''}}" wx:for="{{document.sections}}" wx:key="title"><text class="section-title">{{item.title}}</text><text class="section-body">{{item.text}}</text></view>
+ <view class="legal-contact"><button wx:if="{{contact.email}}" bindtap="copyEmail">复制邮箱：{{contact.email}}</button><button wx:if="{{contact.wechat}}" bindtap="copyWechat">复制微信：{{contact.wechat}}</button><button wx:if="{{document.kind==='privacy'}}" class="withdraw-button" bindtap="withdrawConsent">撤回注册同意 / 保留历史业务</button></view>
+</view>
+
+<include src="../../utils/homeShareEntry.wxml" />

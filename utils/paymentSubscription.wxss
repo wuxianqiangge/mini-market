@@ -1,0 +1,7 @@
+.payment-subscription-mask { position:fixed; z-index:1000; top:0; right:0; bottom:0; left:0; display:flex; align-items:center; justify-content:center; padding:40rpx; background:rgba(0,0,0,.45); }
+.payment-subscription-card { width:100%; max-width:620rpx; box-sizing:border-box; padding:40rpx; border-radius:24rpx; background:#fff; }
+.payment-subscription-title { font-size:34rpx; font-weight:700; color:#30342f; }
+.payment-subscription-description { margin:24rpx 0 32rpx; font-size:27rpx; line-height:1.7; color:#72766f; }
+.payment-subscription-card button { font-size:28rpx; border-radius:16rpx; }
+.payment-subscription-accept { color:#fff; background:#3d4d3d; }
+.payment-subscription-skip { margin-top:16rpx; color:#72766f; background:#f5f5f1; }

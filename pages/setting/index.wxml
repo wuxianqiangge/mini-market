@@ -1,0 +1,10 @@
+<t-navbar title="交易与隐私说明" left-arrow />
+<view class="setting">
+ <view class="info-card"><text class="info-title">协议与个人信息权利</text><button data-kind="service" bindtap="openLegal">用户服务协议</button><button data-kind="privacy" bindtap="openLegal">隐私政策 / 撤回同意</button><button wx:if="{{email}}" bindtap="copyEmail">联系邮箱：{{email}}</button></view>
+ <view class="setting-intro">交易规则与数据说明，按需查看。</view>
+ <view class="info-card" wx:for="{{sections}}" wx:key="title"><text class="info-title">{{item.title}}</text><view class="info-row" wx:for="{{item.items}}" wx:for-item="line" wx:key="*this"><text class="info-bullet">·</text><text>{{line}}</text></view></view>
+ <view class="info-card"><text class="info-title">联系管理员</text><text class="contact-note">订单问题请提供订单编号。平台不会索取密码或验证码。</text><button wx:if="{{support}}" bindtap="copySupport">复制管理员微信：{{support}}</button><text wx:else class="contact-note">暂未配置联系方式，请通过订单投诉入口反馈。</text></view>
+ <view class="operator-note"><text>{{operatorName}}</text><text>{{icpNumber}}</text></view>
+</view>
+
+<include src="../../utils/homeShareEntry.wxml" />
